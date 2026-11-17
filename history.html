@@ -14,7 +14,7 @@
   <meta property="og:description" content="从一块 3D 地板到四个仓库：可视化端、插件开发台、AI 技能包、展示站。8 天时间线与 8 个被推翻的设计。">
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261128">
+  <link rel="stylesheet" href="css/style.css?v=20261118c">
   <style>
     /* ==========================================================================
        开发历程页（history.html）
@@ -810,6 +810,7 @@
           <a href="#decisions">决策对照</a>
           <a href="#phases">架构演进</a>
           <a href="#numbers">数据看板</a>
+          <a href="#after">11-06 之后</a>
           <a href="index.html">HA 3D Home</a>
           <a href="studio.html">插件工作台</a>
           <a href="https://gitee.com/sunhuip/ha-3d-home" target="_blank" rel="noopener" class="nav-gh"
@@ -828,6 +829,9 @@
               <b>BUILD IN PUBLIC</b>
               <span class="pulse-dot"></span>
               2026-10-30 → 11-06 · 2403 行开发日志
+            </div>
+            <div class="rv" style="margin:12px 0 0;padding:9px 14px;border:1px solid rgba(47,107,240,.28);background:rgba(47,107,240,.06);border-radius:10px;font-size:12.5px;line-height:1.6;color:#3a5a86">
+              📌 本页是 <b>截至 2026-11-06 的历史快照</b>：下面的工具数 / 插件数 / 代码量都是当时实测值，之后 home 与 studio 又有不少演进，见文末<a href="#after" style="color:#2f6bf0">「11-06 之后」</a>。
             </div>
             <h1 class="rv" style="--d:.06s">
               8 天，从一块地板<br><span class="grad">长成一整套 3D 生态</span>
@@ -1393,7 +1397,7 @@
           <div class="hx-end rv" style="margin-top:26px">
             <div>
               <h3>下一步：把你的家，也变成一块能点的沙盘</h3>
-              <p>零 npm 依赖、单容器部署，接上 Home Assistant 就能用；想造插件，还有图形化工作台和 AI 技能包。</p>
+              <p>单容器部署，接上 Home Assistant 就能用；想造插件，还有图形化工作台和 AI 技能包。</p>
             </div>
             <div class="cta-row" style="margin:0">
               <a class="btn primary" href="index.html#deploy">看怎么部署 <span class="ar">→</span></a>
@@ -1401,6 +1405,64 @@
               <a class="btn" href="https://gitee.com/sunhuip/ha3d-skill" target="_blank" rel="noopener">技能包仓库</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ================= 11-06 之后 ================= -->
+      <section id="after">
+        <div class="sec">
+          <div class="sec-head rv">
+            <div class="kicker">后续进展</div>
+            <h2>11-06 之后，<em>又换了几挡</em></h2>
+            <p class="sec-sub">上面是前 8 天的快照。这里补一段同样由 AI 全程落地、但发生在「第 8 天之后」的关键变化，避免把旧数字当成现状。</p>
+          </div>
+          <ol class="hx-tl rv">
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-10</b><span>架构</span></div>
+              <div class="hx-tl-card">
+                <h3>后端 Express 化 + 前端 Vite 构建</h3>
+                <div class="hx-tags"><span class="hx-tag">Express</span><span class="hx-tag dim">Vite</span><span class="hx-tag dim">服务层解耦</span></div>
+                <ul class="hx-list">
+                  <li>home 引入 Express 依赖、前端改 Vue 3 + Vite 双入口构建；服务层从 Vue 里拆出，可在 Vue 外单测。</li>
+                  <li>上面「零 npm 依赖」的口径到此为止。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-12</b><span>GLB</span></div>
+              <div class="hx-tl-card">
+                <h3>GLB 处理边界收口</h3>
+                <div class="hx-tags"><span class="hx-tag">静态文件</span><span class="hx-tag dim">AI 本地解析</span></div>
+                <ul class="hx-list">
+                  <li>studio 服务端只保留「按节点拆分」与「修材质发黑」两类写操作。</li>
+                  <li>顶点 / 包围盒 / 材质明细改由 AI 下载 GLB 到本地解析，服务端不再返回。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-14/15</b><span>产品</span></div>
+              <div class="hx-tl-card">
+                <h3>家具包 + 单页统一</h3>
+                <div class="hx-tags"><span class="hx-tag">catalog</span><span class="hx-tag dim">PanelApp</span><span class="hx-tag dim">去 ?type=</span></div>
+                <ul class="hx-list">
+                  <li>studio 新增第三种项目类型 <code>catalog</code>（家具包）与 10 个家具专用 MCP 工具。</li>
+                  <li>home 删掉 <code>display.html</code>，PC / 手机 / 平板 / 空壳 App 统一走一个 <code>index.html</code>，按 1024px 断点切布局；<code>?type=</code> 参数彻底移除。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-15/17</b><span>收尾</span></div>
+              <div class="hx-tl-card">
+                <h3>遥控模式与工程化收尾</h3>
+                <div class="hx-tags"><span class="hx-tag">TV 模式</span><span class="hx-tag dim">内网镜像仓库</span></div>
+                <ul class="hx-list">
+                  <li>展示页加 TV / 遥控器方向键导航（<code>tvFocus.js</code>）。</li>
+                  <li>镜像改推内网仓库 <code>192.168.31.16:4000</code>；studio MCP 工具从 30 个增长到 45 个。</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+          <p class="rv" style="margin-top:18px;font-size:12.5px;color:var(--muted,#6d8095)">说明：本段为截至 2026-11-18 的补充，数据以各项目当前 README 为准。</p>
         </div>
       </section>
 
@@ -1427,6 +1489,7 @@
           <a href="#decisions">决策对照</a>
           <a href="#phases">架构演进</a>
           <a href="#numbers">数据看板</a>
+          <a href="#after">11-06 之后</a>
           <a href="index.html">HA 3D Home</a>
           <a href="studio.html">插件工作台</a>
         </div>
@@ -1434,7 +1497,7 @@
     </footer>
 
   </div>
-  <script src="js/main.js?v=20261118"></script>
+  <script src="js/main.js?v=20261118b"></script>
 </body>
 
 </html>

@@ -1718,6 +1718,10 @@ h1 .grad {
   margin-top: 30px;
 }
 
+.feat-grid-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .feat {
   position: relative;
   padding: 24px 22px;
@@ -1766,6 +1770,18 @@ h1 .grad {
 .feat h3 {
   margin: 0 0 6px;
   font-size: 15px;
+}
+
+.feat h3 .tag {
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: var(--dim);
+  border: 1px solid var(--line-2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-left: 6px;
+  white-space: nowrap;
 }
 
 .feat p {
@@ -3152,7 +3168,7 @@ footer {
 
 .k3-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   margin-top: 22px;
 }

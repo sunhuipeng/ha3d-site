@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HA 3D Plugin Studio · 图形化插件开发台</title>
   <meta name="description"
-    content="HA 3D Home 官方配套的图形化插件开发台：浏览器里装配 GLB 模型、绑定实体、实时预览；内置 MCP Server 26 个工具，AI 助手全流程读写与验证，从一句话需求到可安装的插件压缩包。"
+    content="HA 3D Home 官方配套的图形化插件开发台：浏览器里装配 GLB 模型、绑定实体、实时预览；内置 MCP Server 45 个工具，AI 助手全流程读写与验证，从一句话需求到可安装的插件压缩包。"
    >
   <meta name="theme-color" content="#f7fafd">
   <meta name="color-scheme" content="light">
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E"
    >
-  <link rel="stylesheet" href="css/style.css?v=20261128">
+  <link rel="stylesheet" href="css/style.css?v=20261118c">
   <style id="__dm_no_drag_style__">
     * {
       -webkit-user-drag: none !important;
@@ -83,7 +83,7 @@
             </h1>
             <p class="lede rv" style="--d:.12s">
               图形化的 <b>ha-3d-home</b> 插件开发台：在浏览器里创建插件项目、装配 GLB 模型、
-              实时预览。内置 <b>MCP Server（26 个工具）</b>，
+              实时预览。内置 <b>MCP Server（45 个工具）</b>，
               WorkBuddy 这类 AI 助手可以全流程读写与验证——
               <b>从一句话需求，到可安装的插件压缩包</b>。
             </p>
@@ -97,12 +97,12 @@
               </a>
             </div>
             <div class="stats rv" style="--d:.27s">
-              <div class="stat"><b data-count="26"
-                 >26</b><span>个
+              <div class="stat"><b data-count="45"
+                 >45</b><span>个
                   MCP 工具</span></div>
               <div class="stat"><b data-count="3"
                  >3</b><span
-                 >类插件</span></div>
+                 >类项目</span></div>
               <div class="stat"><b data-count="0"
                  >0</b><span
                  >代码</span></div>
@@ -446,7 +446,7 @@
                  >02</span>简单配置</div>
               <div class="flow-item"><b
                  >建项目选类型</b><span
-                 >设备 · 门窗 · 背景，三选一</span></div>
+                 >设备（含门窗）· 背景 · 家具包，三选一</span></div>
               <div class="flow-item"><b
                  >传模型 · 拆部件</b><span
                  >按顶层节点自动拆成独立部件</span></div>
@@ -483,12 +483,11 @@
                  >一键发布到 ha-3d-home，版本号自动升</span></div>
             </div>
           </div>
-          <div class="feat-grid">
+          <div class="feat-grid feat-grid-4">
             <div class="feat rv" style="--d:.18s">
               <div class="ic">🧰</div>
               <h3>模型工具链</h3>
-              <p>上传 / 拆分 / 重命名 / 删除
-                GLB，返回结构摘要与代码引用检查；一键修复材质发黑（sRGB、metallic、roughness）。</p>
+              <p>上传 / 拆分 / 重命名 / 删除 GLB，附代码引用检查；一键修复材质发黑（sRGB、metallic、roughness）。服务端只做文件级操作与拆分 / 修材质两类写操作，顶点 / 包围盒 / 材质明细交给 AI 下载后本地解析。</p>
             </div>
 
             <div class="feat rv" style="--d:.12s">
@@ -496,11 +495,49 @@
               <h3>视觉自检闭环</h3>
               <p>摆相机、按预设视角截图、模拟点击设备、推实体状态、跑运行期体检——AI 能「看到」自己写的插件长什么样。</p>
             </div>
+            <div class="feat rv" style="--d:.24s">
+              <div class="ic">🛋️</div>
+              <h3>家具包也能做</h3>
+              <p>第三种项目类型 <code>catalog</code>：导入多个 GLB，逐条填名称 / 分类 / 尺寸，整包发布到 ha-3d-home。另有 10 个家具专用工具管清单与预览。</p>
+            </div>
             <div class="feat rv" style="--d:.3s">
               <div class="ic">🚀</div>
               <h3>一键交付</h3>
               <p>导出插件压缩包（zip），或直接发布到 ha-3d-home 远程安装、版本号自动写回——做好的插件立刻能在家里用。
               </p>
+            </div>
+          </div>
+
+          <!-- 卡片引擎：studio 视角，强调「写声明 → 实时预览」 -->
+          <div class="k3 rv" style="margin-top:44px">
+            <div class="kicker">卡片引擎</div>
+            <h3>只写声明，<em>卡片实时画出来</em> <span class="tag">cards()</span></h3>
+            <p class="sec-sub" style="margin:8px 0 0;font-size:13.5px">
+              设备卡片不用一个个手画。AI 只写一段 <code>cards()</code> 声明——用哪些控件、绑哪个字段、点了发什么服务，
+              编辑页立刻把卡片渲染出来给你看；<b>引擎不认识任何 HA 领域</b>，服务名和参数都留在插件里，写错字段当场体检。
+            </p>
+            <div class="k3-grid">
+              <article class="k3-card dev">
+                <div class="k3-t"><span class="k3-ic">🎛️</span> 8 种控件 <i>一套 schema</i></div>
+                <p class="k3-pos"><code>switch</code> / <code>bool</code> / <code>range</code> / <code>select</code> / <code>choice</code> / <code>label</code> / <code>button</code> / <code>image</code> 开箱即用，4 列网格自动排版。字段可写 <code>attr:xxx</code> 从实体属性动态取值，省得硬编码选项。</p>
+              </article>
+              <article class="k3-card open">
+                <div class="k3-t"><span class="k3-ic">🛡️</span> 不写也有卡 <i>三门控</i></div>
+                <p class="k3-pos">不写 <code>cards()</code> 的可点击设备自动兜底单开关卡；<code>require</code> 没绑字段就不渲染、<code>lock</code> 关机禁用、<code>is_on</code> 关机隐藏。编辑页提交即跑语法体检，卡片预览随改随看。</p>
+              </article>
+            </div>
+            <div class="code-card rv" style="margin-top:18px">
+              <div class="code-head"><span class="dots"><i></i><i></i><i></i></span> plugin.js · cards(ctx)</div>
+              <pre class="code"><span class="c">// 窗帘插件：声明两行控件，引擎负责渲染与拼服务</span>
+<span class="k">cards</span>(ctx) {
+  <span class="k">return</span> [[
+    { <span class="k">type</span>: <span class="s">'label'</span>,  <span class="k">attr</span>: <span class="s">'current_position'</span>, <span class="k">unit</span>: <span class="s">'% 开度'</span> },
+    { <span class="k">type</span>: <span class="s">'range'</span>,  <span class="k">attr</span>: <span class="s">'current_position'</span>,
+      <span class="k">action</span>: <span class="s">'set_cover_position'</span>, <span class="k">require</span>: <span class="s">'current_position'</span> },
+  ], [
+    { <span class="k">type</span>: <span class="s">'button'</span>, <span class="k">label</span>: <span class="s">'停止'</span>, <span class="k">action</span>: <span class="s">'stop_cover'</span> },
+  ]];
+}</pre>
             </div>
           </div>
         </div>
@@ -548,7 +585,7 @@
                       <div class="snote"><span class="sn"
                          >C</span>
                         <div><b>+
-                            新建项目</b><span>设备 / 门窗 / 背景，三种类型三选一</span></div>
+                            新建项目</b><span>设备（含门窗）/ 背景 / 家具包，三种类型三选一</span></div>
                       </div>
                     </div>
                     <p class="shot-blurb">项目都在这一屏，建好了随时回来改；右下角新建下一个。</p>
@@ -673,10 +710,10 @@
         <div class="sec">
           <div class="shot-head">
             <div class="kicker">MCP 工具</div>
-            <h2>26 个工具，<em>AI
+            <h2>45 个工具，<em>AI
                 全流程读写与验证</em></h2>
             <p class="sec-sub">从读取配置、生成代码，到推送状态、截图验收——WorkBuddy 这类 AI 助手经 MCP
-              全程操作工作台。</p>
+              全程操作工作台。AI 改配置前可上「配置锁」把面板转只读避免人机互改，发布前用配置快照对账，多标签页还能一键收敛。</p>
           </div>
           <!-- 提示词 → AI 生成 → 实时预览：左图 + 可拖动模型 + 多轮对话 -->
           <div class="demo-wrap rv">
@@ -710,7 +747,7 @@
               <div class="demo-panel demo-chat">
                 <div class="chat-view">
                   <div class="chat-flow" id="chatFlow">
-                    <div class="cb me">使用 🔌 ha3d-plugin-dev
+                    <div class="cb me">使用 🔌 ha3d-plugin-studio
                       修复项目：现在门和门框有很大的缝隙，需要稍微放大一些门，适配门框</div>
                     <div class="cb ai"><b
                        >WorkBuddy</b>尺寸真相已查明：<code
@@ -731,7 +768,7 @@
                        >WorkBuddy</b>已加三层远山错落放在左上角，透视层次感更强，点「运行 ▶」马上就能看到 ✅
                     </div>
                     <div class="cb me chat-dup" aria-hidden="true">使用 🔌
-                      ha3d-plugin-dev 修复项目：现在门和门框有很大的缝隙，需要稍微放大一些门，适配门框</div>
+                      ha3d-plugin-studio 修复项目：现在门和门框有很大的缝隙，需要稍微放大一些门，适配门框</div>
                     <div class="cb ai chat-dup" aria-hidden="true"><b
                        >WorkBuddy</b>尺寸真相已查明：<code
                        >frame.glb</code> 内洞 = 宽 0.90 × 高
@@ -835,7 +872,7 @@
                 <div><b>接入 AI</b>
                   <p>在 WorkBuddy 里添加 MCP 地址 <code
                      >http://主机IP:8098/mcp/sse</code>，
-                    26 个工具全流程可用，一句话让 AI 把插件写出来。</p>
+                    45 个工具全流程可用，一句话让 AI 把插件写出来。</p>
                 </div>
               </div>
               <div class="dstep">
@@ -878,9 +915,9 @@
               <div style="padding:16px 18px 18px;border-top:1px solid var(--line)"
                >
                 <p class="muted" style="margin:0 0 10px;font-size:12.5px">
-                  同样是离线包（镜像里已构建好前端与生产依赖）：</p>
-                <pre class="code code-lite" style="font-size:11.5px"><span class="c"># 产物 dist/ha3d-plugin-studio-latest-&lt;arch&gt;.tar → docker load</span>
-npm run pack:image:amd64</pre>
+                  推内网镜像仓库（默认 linux/arm64，自动升版）：</p>
+                <pre class="code code-lite" style="font-size:11.5px">npm run push:image:arm64
+<span class="c"># → 192.168.31.16:4000/sunhuipeng/ha3d-plugin-studio:&lt;version&gt;</span></pre>
               </div>
             </div>
           </div>
@@ -888,14 +925,14 @@ npm run pack:image:amd64</pre>
           <div class="rv"
             style="margin-top:22px;padding:14px 18px;border:1px solid rgba(240,166,63,.35);background:rgba(240,166,63,.07);border-radius:12px;font-size:13px;line-height:1.7;color:#8a5300"
            >
-            📦 <b style="color:#b96a06">Docker 镜像暂时未上传镜像仓库</b>：可以先拉代码，在本地执行
+            📦 <b style="color:#b96a06">两种方式部署</b>：拉代码后本地执行
             <code
               style="font-size:12px;padding:1px 7px;border-radius:6px;background:#f1f6fd;border:1px solid var(--line)"
              >docker compose up -d --build</code>
             或 <code
               style="font-size:12px;padding:1px 7px;border-radius:6px;background:#f1f6fd;border:1px solid var(--line)"
-             >npm run pack:image</code>
-            打包后部署，步骤见上面。
+             >npm run push:image:arm64</code>
+            推到内网镜像仓库后 pull 起容器；首次推需 docker login 192.168.31.16:4000。步骤见上面。
           </div>
         </div>
       </section>
@@ -932,7 +969,7 @@ npm run pack:image:amd64</pre>
     </footer>
 
   </div>
-  <script src="js/main.js?v=20261119"></script>
+  <script src="js/main.js?v=20261118b"></script>
 
 
 

@@ -232,10 +232,11 @@
     const plugTabs = Array.from(document.querySelectorAll('.plug-tabs .pt'));
 
     /* 统计每个分类的数量，写回 tab 上的角标 */
+    const catOf = (c) => c.dataset.cat || (c.querySelector('.kind') ? c.querySelector('.kind').textContent.trim() : '');
     plugTabs.forEach((t) => {
       const k = t.dataset.k;
       const cnt = k === 'all' ? plugCards.length
-        : plugCards.filter((c) => c.querySelector('.kind') && c.querySelector('.kind').textContent.trim() === k).length;
+        : plugCards.filter((c) => catOf(c) === k).length;
       const slot = t.querySelector('[data-cnt]');
       if (slot) slot.textContent = cnt;
     });
@@ -249,9 +250,8 @@
           t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         plugCards.forEach((c) => {
-          const kindEl = c.querySelector('.kind');
-          const kind = kindEl ? kindEl.textContent.trim() : '';
-          const show = k === 'all' || kind === k;
+          const cat = catOf(c);
+          const show = k === 'all' || cat === k;
           c.classList.toggle('hide', !show);
           /* 被过滤后才露出的卡片可能没触发过进场动画，补一个 */
           if (show) c.classList.add('in');
