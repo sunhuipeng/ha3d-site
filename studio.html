@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HA 3D Plugin Studio · 图形化插件开发台</title>
   <meta name="description"
-    content="HA 3D Home 官方配套的图形化插件开发台：浏览器里装配 GLB 模型、绑定实体、实时预览；内置 MCP Server 45 个工具，AI 助手全流程读写与验证，从一句话需求到可安装的插件压缩包。"
+    content="HA 3D Home 官方配套的图形化插件开发台：浏览器里装配 GLB 模型、绑定实体、实时预览；内置 MCP Server 46 个工具，AI 助手全流程读写与验证，从一句话需求到可安装的插件压缩包。"
    >
   <meta name="theme-color" content="#f7fafd">
   <meta name="color-scheme" content="light">
@@ -83,7 +83,7 @@
             </h1>
             <p class="lede rv" style="--d:.12s">
               图形化的 <b>ha-3d-home</b> 插件开发台：在浏览器里创建插件项目、装配 GLB 模型、
-              实时预览。内置 <b>MCP Server（45 个工具）</b>，
+              实时预览。内置 <b>MCP Server（46 个工具）</b>，
               WorkBuddy 这类 AI 助手可以全流程读写与验证——
               <b>从一句话需求，到可安装的插件压缩包</b>。
             </p>
@@ -97,8 +97,8 @@
               </a>
             </div>
             <div class="stats rv" style="--d:.27s">
-              <div class="stat"><b data-count="45"
-                 >45</b><span>个
+              <div class="stat"><b data-count="46"
+                 >46</b><span>个
                   MCP 工具</span></div>
               <div class="stat"><b data-count="3"
                  >3</b><span
@@ -322,7 +322,7 @@
                  >studio_write_code</b>提交即语法体检</span>
               <span class="dm-item dm-b"><i
                  ></i><b
-                 >studio_snapshot</b>配置快照 · 发布前对账</span>
+                 >studio_sync_config</b>按差异同步配置 · 不改手填项</span>
               <span class="dm-item dm-o"><i
                  ></i><b
                  >studio_get_runtime</b>运行期体检 · 抓隐藏报错</span>
@@ -337,7 +337,7 @@
                  >studio_write_code</b>提交即语法体检</span>
               <span class="dm-item dm-b"><i
                  ></i><b
-                 >studio_snapshot</b>配置快照 · 发布前对账</span>
+                 >studio_sync_config</b>按差异同步配置 · 不改手填项</span>
               <span class="dm-item dm-o"><i
                  ></i><b
                  >studio_get_runtime</b>运行期体检 · 抓隐藏报错</span>
@@ -495,16 +495,26 @@
               <h3>视觉自检闭环</h3>
               <p>摆相机、按预设视角截图、模拟点击设备、推实体状态、跑运行期体检——AI 能「看到」自己写的插件长什么样。</p>
             </div>
+            <div class="feat rv" style="--d:.15s">
+              <div class="ic">🌙</div>
+              <h3>暗色模式 <span class="tag">调灯效</span></h3>
+              <p>顶栏一键切深色底，专为调试灯光效果：暗背景让贴面发光与光晕对比更真实（亮色下发白看不清）。偏好本地记忆，切换时 3D 视口底色同步变；2D 平面预览刻意保持白底，方便看线稿。</p>
+            </div>
             <div class="feat rv" style="--d:.24s">
               <div class="ic">🛋️</div>
               <h3>家具包也能做</h3>
-              <p>第三种项目类型 <code>catalog</code>：导入多个 GLB，逐条填名称 / 分类 / 尺寸，整包发布到 ha-3d-home。另有 10 个家具专用工具管清单与预览。</p>
+              <p>第三种项目类型 <code>catalog</code>：导入多个 GLB，逐条填名称 / 分类 / 尺寸，整包发布到 ha-3d-home。另有 11 个家具专用工具管清单与预览。</p>
             </div>
             <div class="feat rv" style="--d:.3s">
               <div class="ic">🚀</div>
               <h3>一键交付</h3>
               <p>导出插件压缩包（zip），或直接发布到 ha-3d-home 远程安装、版本号自动写回——做好的插件立刻能在家里用。
               </p>
+            </div>
+            <div class="feat rv" style="--d:.36s">
+              <div class="ic">📚</div>
+              <h3>技能包独立开源</h3>
+              <p>「怎么让 AI 用好这 46 个工具」写成了独立技能包 <code>ha3d-plugin-studio</code>：配置锁、差异同步、GLB 本地解析、长度单位与拾取规范都在里面。AI 装了它才按正确流程改插件，不靠你每次重复交代。</p>
             </div>
           </div>
 
@@ -539,6 +549,9 @@
   ]];
 }</pre>
             </div>
+            <p class="muted rv" style="margin:10px 2px 0;font-size:12.5px;line-height:1.65">
+              三个门控覆盖常见状态：<code>require</code>（字段没绑 / 实体没这属性就不渲染）、<code>lock</code>（设备关机时禁用但仍显示）、<code>is_on</code>（关机时整行隐藏）。HA 每次状态推送只重算值，不重建结构。
+            </p>
           </div>
         </div>
       </section>
@@ -710,10 +723,10 @@
         <div class="sec">
           <div class="shot-head">
             <div class="kicker">MCP 工具</div>
-            <h2>45 个工具，<em>AI
+            <h2>46 个工具，<em>AI
                 全流程读写与验证</em></h2>
             <p class="sec-sub">从读取配置、生成代码，到推送状态、截图验收——WorkBuddy 这类 AI 助手经 MCP
-              全程操作工作台。AI 改配置前可上「配置锁」把面板转只读避免人机互改，发布前用配置快照对账，多标签页还能一键收敛。</p>
+              全程操作工作台。AI 改配置前可上「配置锁」把面板转只读避免人机互改，按差异同步配置而不是整表覆盖，多标签页还能一键收敛。工具按公共 / 插件独占 / 家具独占分三层，跨页调用会被护栏挡住。</p>
           </div>
           <!-- 提示词 → AI 生成 → 实时预览：左图 + 可拖动模型 + 多轮对话 -->
           <div class="demo-wrap rv">
@@ -854,7 +867,7 @@
                 <div><b>起服务</b>
                   <p><code
                      >docker compose up -d --build</code>，或本地 <code
-                     >npm install &amp;&amp; npm run client:build &amp;&amp; npm start</code>（首次需装依赖并构建前端）。
+                     >npm install &amp;&amp; npm run watch</code>（根包无构建脚本；Docker 构建时自动跑前端 Vite 构建）。
                   </p>
                 </div>
               </div>
@@ -872,7 +885,7 @@
                 <div><b>接入 AI</b>
                   <p>在 WorkBuddy 里添加 MCP 地址 <code
                      >http://主机IP:8098/mcp/sse</code>，
-                    45 个工具全流程可用，一句话让 AI 把插件写出来。</p>
+                    46 个工具全流程可用，一句话让 AI 把插件写出来。</p>
                 </div>
               </div>
               <div class="dstep">

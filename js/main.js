@@ -259,6 +259,28 @@
       });
     });
   }
+
+  /* ---------------- 亮/暗模式截图切换（手机 / 电脑各自独立） ---------------- */
+  document.querySelectorAll('[data-theme-shot]').forEach(function (shot) {
+    const img = shot.querySelector('img');
+    const btns = Array.from(shot.querySelectorAll('.ts-btn'));
+    if (!img || !btns.length) return;
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const mode = btn.dataset.mode; // light | dark
+        const srcKey = 'light' === mode ? 'light' : 'dark';
+        if (img.dataset[srcKey]) {
+          img.src = img.dataset[srcKey];
+          img.alt = img.dataset['alt' + (srcKey === 'light' ? 'Light' : 'Dark')] || img.alt;
+        }
+        btns.forEach(function (b) {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    });
+  });
 })();
 
   /* ---------------- studio.html：MCP 提示符轮播 ---------------- */

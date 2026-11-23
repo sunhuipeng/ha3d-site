@@ -86,9 +86,10 @@
 
           <div class="hero-art rv" style="--d:.1s">
             <ul class="hero-points rv" style="--d:.16s">
-              <li><span class="pt-ic">🧩</span><span><b>全插件化</b>设备 · 门窗 · 背景随装随卸</span></li>
+              <li><span class="pt-ic">🧩</span><span><b>全插件化</b>设备（含门窗 / 家具）· 背景随装随卸</span></li>
               <li><span class="pt-ic">🏡</span><span><b>立体房屋背景</b>房子以外都由插件绘制</span></li>
               <li><span class="pt-ic">⚡</span><span><b>实体实时驱动</b>数值一变 3D 立刻动</span></li>
+              <li><span class="pt-ic">📲</span><span><b>App 扫码授权</b>手机扫一下，别的设备直接登录</span></li>
             </ul>
             <div class="hero-shot bare" id="heroShot" style="transform: rotateY(-9.81deg) rotateX(5.37deg) rotateZ(0.6deg) translateZ(0px);">
               <div class="carousel" id="heroCarousel">
@@ -214,7 +215,7 @@
             <div class="step rv" style="--d:0s">
               <div class="n">01</div>
               <h3>连上 Home Assistant</h3>
-              <p>右上角「连接」，填 HA 地址和长期访问令牌。浏览器直接和 HA 建 WebSocket 连接，状态推送零延迟，服务端不转发、不存令牌以外的任何东西。</p>
+              <p>右上角「连接」，填 HA 地址和长期访问令牌。浏览器只连本服务的同源 WebSocket，由服务端代管令牌、转发给 HA；内外网与穿透场景行为一致，令牌不下发浏览器。</p>
               <div class="meta">≈ 1 分钟</div>
             </div>
             <div class="step rv" style="--d:.08s">
@@ -262,6 +263,16 @@
               <div class="ic">🌦️</div>
               <h3>天气 HUD + 自定义数据卡</h3>
               <p>左上角显示天气实体的温度与现象，左侧卡片可以自己挑实体——功率、湿度、空气质量，想放什么放什么。</p>
+            </div>
+            <div class="feat rv" style="--d: .27s;">
+              <div class="ic">🌡️</div>
+              <h3>房间温湿度，直接写在房子上</h3>
+              <p>给房间绑定温度 / 湿度传感器，3D 房间中心就显示一块独立读数——不用切到卡片去找，看房型的同时就知道哪间屋热、哪间屋干。</p>
+            </div>
+            <div class="feat rv" style="--d: .29s;">
+              <div class="ic">📈</div>
+              <h3>数据卡能翻历史曲线</h3>
+              <p>电脑上把鼠标停在功率、温度这些数据卡上，弹出最近 24 小时曲线：数值画折线、开关画阶梯。手机上点一下也能看，数据本地缓存五分钟，不反复打扰 HA。</p>
             </div>
             <div class="feat rv" style="--d: .3s;">
               <div class="ic">🧩</div>
@@ -383,7 +394,7 @@
             <div class="kicker">一块屏，几种打开方式</div>
             <h2>同一套页面，<em>从手机到大屏都能用</em></h2>
             <p class="sec-sub">
-              展示页只有一套 <code>PanelApp</code>——不按设备分发、不靠地址参数，全凭窗口宽度自动切布局；再配上手机空壳与遥控器，家里的每块屏都能变成控制面板。
+              展示页只有一套 <code>PanelApp</code>——不按设备分发、不靠地址参数，按视口宽高与比例自动切布局（横屏大屏也能正确识别）；再配上手机空壳与遥控器，家里的每块屏都能变成控制面板。
             </p>
           </div>
 
@@ -391,7 +402,7 @@
             <div class="feat">
               <div class="ic">🖥️</div>
               <h3>宽屏模式 <span class="tag">≥ 1024px</span></h3>
-              <p>左边一整块 3D 全屋，右边 340px 竖栏放场景、房间与设备卡片。3D 铺满整页当背景、内容侧朝它羽化过渡；取景按可视区算，拖动旋转时中心始终是房子，不会因为右侧栏而偏掉。</p>
+              <p>左边一整块 3D 全屋，右边 340px 竖栏放场景、房间与设备卡片。3D 铺满整页当背景、内容侧朝它羽化过渡；取景按可视区算，拖动旋转时中心始终是房子，不会因为右侧栏而偏掉。横屏大屏被系统缩放到 1024px 以下时，还有「宽 ≥ 768 且高 ≥ 450 且宽高比 ≥ 1.3」的兜底判据，投影 / 电视盒子不会被误判成手机版。</p>
             </div>
             <div class="feat">
               <div class="ic">📱</div>
@@ -401,7 +412,7 @@
             <div class="feat">
               <div class="ic">📲</div>
               <h3>手机 App <span class="tag">Android</span></h3>
-              <p>一个 WebView 空壳，沉浸式全屏装下整套页面，比浏览器书签可靠。固定直连内网地址、设置页可切正式 / 测试预设；WebView 复用加离线缓存，断网重连自动恢复；左上角房子图标唤起服务器设置。</p>
+              <p>一个 WebView 空壳，沉浸式全屏装下整套页面，比浏览器书签可靠。内网地址可填多行、外网地址单独填，按家里 WiFi 自动判断在家 / 外出，也能强制指定；WebView 进程内复用 + 离线副本缓存，断网自动恢复，锁竖屏。地址全在设置页填写，左上角房子图标唤起服务器设置，设置页还能「扫码授权」别的设备登录。</p>
             </div>
             <div class="feat">
               <div class="ic">📺</div>
@@ -412,6 +423,33 @@
               <div class="ic">🌙</div>
               <h3>亮色 / 暗色模式 <span class="tag">夜间模式</span></h3>
               <p>顶栏一键在白天与夜间之间切换，不只是换个配色：基础光从暖白日光过渡到冷蓝月光，房间地面亮度跟着灯的开关与明暗走，DOM 卡片与天空切另一套变量；切换有 260ms 平滑过渡，偏好跨页面记忆。编辑页始终保持浅色，不打扰你画图。</p>
+            </div>
+
+            <div class="app-theme-shots rv-scale">
+              <div class="shot" data-theme-shot>
+                <img src="assets/app-light.jpg"
+                     data-light="assets/app-light.jpg" data-dark="assets/app-dark.jpg"
+                     data-alt-light="手机 App 亮色模式：3D 房屋、天气与场景设备卡片"
+                     data-alt-dark="手机 App 暗色模式：夜间光照与深色卡片"
+                     alt="手机 App 亮色模式：3D 房屋、天气与场景设备卡片" loading="lazy">
+                <div class="cap"><b>手机 App</b>同一套页面，亮 / 暗一键切换 <span class="url">App</span></div>
+                <div class="theme-switch" role="group" aria-label="切换手机端亮暗模式">
+                  <button type="button" class="ts-btn active" data-mode="light" aria-pressed="true">亮色</button>
+                  <button type="button" class="ts-btn" data-mode="dark" aria-pressed="false">暗色</button>
+                </div>
+              </div>
+              <div class="shot" data-theme-shot>
+                <img src="assets/panel-light.jpg"
+                     data-light="assets/panel-light.jpg" data-dark="assets/panel-dark.jpg"
+                     data-alt-light="电脑端亮色模式：左侧 3D 全屋，右侧场景与设备卡片栏"
+                     data-alt-dark="电脑端暗色模式：夜间光照与深色卡片栏"
+                     alt="电脑端亮色模式：左侧 3D 全屋，右侧场景与设备卡片栏" loading="lazy">
+                <div class="cap"><b>电脑端</b>宽屏 3D 全屋 + 右侧卡片栏，夜间同步切换 <span class="url">桌面</span></div>
+                <div class="theme-switch" role="group" aria-label="切换电脑端亮暗模式">
+                  <button type="button" class="ts-btn active" data-mode="light" aria-pressed="true">亮色</button>
+                  <button type="button" class="ts-btn" data-mode="dark" aria-pressed="false">暗色</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -424,13 +462,13 @@
             <div class="kicker">开发者视角</div>
             <h2>薄薄的后端，<em>剩下全是插件</em></h2>
             <p class="sec-sub">
-              前端 Vue 3 + Vite 构建，Node 用 Express 托管静态资源、存配置与项目 JSON；浏览器直连 HA WebSocket，状态与控制都不经服务端转发。
+              前端 Vue 3 + Vite 构建，Node 用 Express 托管静态资源、存配置与项目 JSON；浏览器 WebSocket 连本服务同源 <code>/api/ha-ws</code>，由服务端代管 HA 令牌并转发——令牌不下发浏览器，内外网行为一致。
               所有"长什么样、怎么动"都写在插件里——服务层不掺和渲染。
             </p>
           </div>
 
           <div class="arch rv-scale" style="">
-            <svg viewBox="0 0 720 400" role="img" aria-label="架构图：浏览器直连 Home Assistant，Express 服务负责静态托管与持久化" style="">
+            <svg viewBox="0 0 720 400" role="img" aria-label="架构图：浏览器经同源 WebSocket 连 Express 服务端，由服务端代管令牌转发到 Home Assistant" style="">
               <defs>
                 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" style="">
                   <path d="M0 0 L10 5 L0 10 z" fill="#dd7a08"></path>
@@ -463,7 +501,7 @@
               <rect x="452" y="188" width="240" height="104" rx="14" fill="rgba(221,122,8,.07)" stroke="rgba(221,122,8,.36)"></rect>
               <text x="470" y="216" fill="#a36100" font-size="13" font-weight="700">Node 服务 · Express</text>
               <text x="470" y="236" fill="#6d8095" font-size="10.5">静态托管 · /api/* · 插件安装</text>
-              <text x="470" y="255" fill="#6d8095" font-size="10.5">assets ⇄ custom 清单合并</text>
+              <text x="470" y="255" fill="#6d8095" font-size="10.5">同源 WS 代理 · 令牌代管</text>
               <text x="470" y="274" fill="#6d8095" font-size="10.5">project 结构校验 · 原子写</text>
 
               <!-- 数据 -->
@@ -471,10 +509,13 @@
               <text x="470" y="341" fill="#4e6279" font-size="11.5">data/ · config.json · project.json</text>
               <text x="470" y="359" fill="#6d8095" font-size="10">Docker 挂载卷，升级不丢</text>
 
-              <!-- 连线 -->
-              <path d="M264 138 C 340 138 360 94 446 94" fill="none" stroke="#0a9668" stroke-width="1.6" marker-end="url(#ar)" class="flow-dash"></path>
-              <text x="300" y="104" fill="#16a374" font-size="10.5">WebSocket 直连</text>
-              <text x="300" y="118" fill="#6f8f80" font-size="9.5">实时状态 + 控制，不经服务端</text>
+              <!-- 连线：浏览器 → 同源 WS → Node，再由 Node 代理到 HA -->
+              <path d="M264 150 C 340 150 362 196 446 205" fill="none" stroke="#0a9668" stroke-width="1.6" marker-end="url(#ar)" class="flow-dash"></path>
+              <text x="300" y="172" fill="#16a374" font-size="10.5">同源 WS /api/ha-ws</text>
+              <text x="300" y="186" fill="#6f8f80" font-size="9.5">令牌不下发浏览器</text>
+
+              <path d="M572 188 L 572 146" fill="none" stroke="#0a9668" stroke-width="1.6" marker-end="url(#ar)" class="flow-dash"></path>
+              <text x="582" y="170" fill="#6f8f80" font-size="9.5">代理转发</text>
 
               <path d="M264 240 C 340 240 360 240 446 240" fill="none" stroke="#2f6bf0" stroke-width="1.6" marker-end="url(#arb)" class="flow-dash"></path>
               <text x="300" y="230" fill="#3a6fd8" font-size="10.5">HTTP</text>
@@ -524,6 +565,24 @@
             </p>
           </div>
 
+          <div class="feat-grid rv" style="margin-top:30px">
+            <div class="feat rv">
+              <div class="ic">⚡</div>
+              <h3>展示页只加载用得上的插件</h3>
+              <p>展示页启动时会读项目里实际用到的设备、门窗与背景样式，按需加载对应插件脚本——装了 20 个插件、家里只用 3 个，首屏就只下载这 3 个。编辑页仍全量加载，方便你随时换造型。</p>
+            </div>
+            <div class="feat rv" style="--d:.06s">
+              <div class="ic">🧹</div>
+              <h3>不用的插件，一键清理</h3>
+              <p>导入弹窗里能列出所有自定义插件与家具包，逐条标出每个样式 / 模型有没有被项目引用。有引用的删除按钮自动禁用，删不掉的不会让你误删；确认后直接卸载对应目录。</p>
+            </div>
+            <div class="feat rv" style="--d:.12s">
+              <div class="ic">🔐</div>
+              <h3>按需开放的登录门禁</h3>
+              <p>默认内网直连、不用登录；要暴露到公网时加一组账号密码即可，单账号、session 滑动续期、重启免重登。手机 App 扫码就能授权另一台设备登录，内外网切换也不会掉线。</p>
+            </div>
+          </div>
+
           <!-- ================= 插件库 ================= -->
           <section id="plugins">
             <div class="sec">
@@ -531,20 +590,20 @@
                 <div class="kicker">插件库</div>
                 <h2>14 个内置插件，<em>都是可以拆的积木</em></h2>
                 <p class="sec-sub">
-                  13 个设备类（含门 / 窗）+ 1 个背景类，另有 6 个自定义插件放在 <code>custom/plugins/</code>。删掉任何一个系统都不会崩——没有插件时引擎会自动兜底占位。
+                  13 个设备类（含门 / 窗 / 家具）+ 1 个背景类，随项目一起发布。删掉任何一个系统都不会崩——没有插件时引擎会自动兜底占位。自己用 Studio 做的插件放在 <code>custom/plugins/</code>，只在本机生效，不跟随项目发布，所以这里只列内置。
                 </p>
               </div>
 
               <div class="plug-tabs rv" role="tablist" aria-label="按插件类型筛选">
                 <button type="button" class="pt active" data-k="all" role="tab" aria-selected="true">
-                  <s style="background:#8fa0b8"></s>全部<i data-cnt="">20</i>
+                  <s style="background:#8fa0b8"></s>全部<i data-cnt="">14</i>
                 </button>
                 <button type="button" class="pt" data-k="background" role="tab" aria-selected="false">
-                  <s style="background:#2ecf85"></s>背景<i data-cnt="">2</i>
+                  <s style="background:#2ecf85"></s>背景<i data-cnt="">1</i>
                 </button> <button type="button" class="pt" data-k="door" role="tab" aria-selected="false">
                   <s style="background:#f7ab2e"></s>门窗<i data-cnt="">2</i>
                 </button> <button type="button" class="pt" data-k="device" role="tab" aria-selected="false">
-                  <s style="background:#5b8cff"></s>设备<i data-cnt="">16</i>
+                  <s style="background:#5b8cff"></s>设备<i data-cnt="">11</i>
                 </button>
                
                
@@ -611,37 +670,22 @@
                   <p>立式水箱 + Canvas 温度屏，heating 为 true 时加热指示灯呼吸。</p>
                   <span class="kind">device</span>
                 </div>
-                <div class="plug rv" style="--pc: #2ecf85; --d: .36s;">
+                <div class="plug rv" style="--pc: #f7ab2e; --d: .36s;">
+                  <div class="hd"><span class="em">🗄️</span><b>衣柜</b></div>
+                  <p>家具类（<code>furniture</code>）参考示例：不用 GLB，纯代码按高 / 长 / 深参数建模，门数随长度自动推算，贴地、不可点。</p>
+                  <span class="kind">device</span>
+                </div>
+                <div class="plug rv" style="--pc: #2ecf85; --d: .39s;">
                   <div class="hd"><span class="em">🌿</span><b>户外地面</b></div>
                   <p>草地 / 沙滩 / 石板 / 木栈道 / 雪地 / 水面（动态）/ 草原（立体草丛）。</p>
-                  <span class="kind">background</span>
-                </div>
-                <div class="plug custom rv" style="--pc: #5b8cff; --d: .39s;">
-                  <div class="hd"><span class="em">🍚</span><b>电饭锅</b></div>
-                  <p>studio 生成并发布的自定义设备，state 驱动加热指示与状态标签。</p>
-                  <span class="kind">device</span>
-                </div>
-                <div class="plug custom rv" style="--pc: #5b8cff; --d: .42s;">
-                  <div class="hd"><span class="em">🔥</span><b>烤箱 / 电炒锅</b></div>
-                  <p>同属开关域的厨房设备，on/off 翻转面板、烘焙 / 炒制状态实时呈现。</p>
-                  <span class="kind">device</span>
-                </div>
-                <div class="plug custom rv" style="--pc: #5b8cff; --d: .45s;">
-                  <div class="hd"><span class="em">🤖</span><b>科沃斯扫地机</b></div>
-                  <p>第三方扫地机造型，清扫中状态环呼吸、回充时静默。</p>
-                  <span class="kind">device</span>
-                </div>
-                <div class="plug custom rv" style="--pc: #2ecf85; --d: .48s;">
-                  <div class="hd"><span class="em">🏞️</span><b>自定义背景</b></div>
-                  <p>studio 里做的立体背景，同 id 覆盖内置，升级镜像也不会丢。</p>
                   <span class="kind">background</span>
                 </div>
               </div>
 
               <div class="legend rv">
-                <span><i style="background:#5b8cff"></i>device · 设备造型（门窗是 type 不同的 device）</span>
+                <span><i style="background:#5b8cff"></i>device · 设备造型（门窗、家具都是 type 不同的 device）</span>
                 <span><i style="background:#2ecf85"></i>background · 地面背景</span>
-                <span style="opacity:.6">右上角标 custom 的放在 <code>custom/plugins/</code>，随时可删</span>
+                <span style="opacity:.6">这里只列随项目发布的内置插件；<code>custom/plugins/</code> 里的自定义插件不随项目发布</span>
               </div>
             </div>
           </section><section id="studio" style="-webkit-user-drag:none !important">
@@ -650,7 +694,7 @@
             <div class="kicker" style="-webkit-user-drag:none !important">插件工作台</div>
             <h2 style="-webkit-user-drag:none !important">插件零开发，<em style="-webkit-user-drag:none !important">AI 一句话自动生成</em></h2>
             <p class="sec-sub" style="-webkit-user-drag:none !important">
-              <b style="-webkit-user-drag:none !important">HA 3D Plugin Studio</b> 内置 <b style="-webkit-user-drag:none !important">MCP Server（45 个工具）</b>，
+              <b style="-webkit-user-drag:none !important">HA 3D Plugin Studio</b> 内置 <b style="-webkit-user-drag:none !important">MCP Server（46 个工具）</b>，
                   WorkBuddy 这类 AI 助手全程接管：<b style="-webkit-user-drag:none !important">提需求 → AI 传模型、装配、写代码 → 截图自检 → 一键发布</b>。
                   你只管说想要什么，插件自动做出来，全程不用写一行代码。
                 
@@ -726,7 +770,7 @@
             <h3>引擎只认<em>两种插件</em> <span class="tag">kind</span></h3>
             <p class="sec-sub" style="margin:8px 0 0;font-size:13.5px">
               <code>kind</code> 决定引擎把插件"挂"在哪、坐标系怎么算、生命周期怎么走——
-              但<b>「注册 → 声明造型 → 响应状态」这套骨架两种完全同构</b>，会写一种，另一种就是换个挂载点。门窗不再是独立一类，而是 <code>device</code> 里 <code>type:'door'/'window'</code> 的贴墙设备。
+              但<b>「注册 → 声明造型 → 响应状态」这套骨架两种完全同构</b>，会写一种，另一种就是换个挂载点。门窗、家具都不是独立一类，而是 <code>device</code> 里 <code>type:'door'/'window'/'furniture'</code> 的贴墙 / 贴地设备。
             </p>
 
             <div class="k3-grid">
@@ -741,11 +785,11 @@
               </article>
               <article class="k3-card dev">
                 <div class="k3-t"><span class="k3-ic">🔌</span> device <i>设备插件（含门窗）</i></div>
-                <p class="k3-pos">能点、能变的东西。<code>type</code> 决定它绑什么：HA 实体域（light / switch / cover / climate / vacuum…），或门 / 窗（<code>door</code> / <code>window</code>）。门窗是<b>贴墙的 device</b>：锚点 = 洞口地面中心，宽度随洞口等比缩放，同 type 的多个插件样式自动合并进同一个下拉。</p>
+                <p class="k3-pos">能点、能变的东西。<code>type</code> 决定它绑什么：HA 实体域（light / switch / cover / climate / vacuum…），或门 / 窗 / 家具（<code>door</code> / <code>window</code> / <code>furniture</code>）。门窗贴墙、家具贴地；锚点与宽度按洞口 / 占地自动算，同 type 的多个插件样式自动合并进同一个下拉。家具用 <code>ftype</code> 声明分类，能直接进左侧家具库，想动起来的家具（如按长度算门数的衣柜）就靠它。</p>
                 <div class="k3-api">
                   <span>model3d(ctx)</span><span>plan2d(c,p)</span><span>click</span><span>fields</span><span>stateText()</span><span>isOn</span>
                 </div>
-                <div class="k3-use">灯（7 种灯型）· 开关 · 空调 · 窗帘 · 扫地机 · 门（单开 / 双开）· 窗（推拉 / 对开）</div>
+                <div class="k3-use">灯（7 种灯型）· 开关 · 空调 · 窗帘 · 扫地机 · 门（单开 / 双开）· 窗（推拉 / 对开）· 家具（动态衣柜）</div>
               </article>
             </div>
           </div>
@@ -875,7 +919,7 @@ g.add(ctx.plane(bgMeadowBase(<span class="n">1024</span>)));
               <div class="kicker">亮点 · 设备插件（门窗）</div>
               <h3 style="margin:10px 0 12px">门和窗不是摆设，<em>是墙上会动的洞口</em></h3>
               <p>
-                门窗是 <code>device</code> 里 <code>type:'door'/'window'</code> 的贴墙设备：锚点由引擎钉在<b>门洞地面中心</b>，你只管做样式，贴墙、朝向、随洞口等比缩放全部自动。
+                门窗是 <code>device</code> 里 <code>type:'door'/'window'</code> 的贴墙设备（家具则是 <code>type:'furniture'</code> 的贴地设备）：锚点由引擎钉在<b>门洞地面中心</b>，你只管做样式，贴墙、朝向、随洞口等比缩放全部自动。
                 造型是 <b>预绘制 GLB（框）+ 代码组装（扇）</b>——门框窗框用 GLB 保住精致外观，铰链、玻璃、开合角度交给代码；
                 状态一来（门磁 on、开度 45%），转动的就是真实 GLB 部件。2D 户型图上的开门弧线同样不是贴图，是 <code>plan2d()</code> 现场画的。
               </p>
@@ -966,7 +1010,7 @@ ctx.animate((dt) =&gt; { hinge.rotation.y += (target - hinge.rotation.y) * Math.
               <div class="kicker">亮点 · 设备插件</div>
               <h3 style="margin:10px 0 12px">每台设备都是 <em>HA 状态的 3D 化身</em></h3>
               <p>
-                设备插件的 <code>type</code> 就是 HA 实体域（light / switch / cover / climate…），它决定能绑哪些实体，也定义「状态长什么样」。
+                设备插件的 <code>type</code> 决定它归哪一类：HA 实体域（light / switch / cover / climate…）绑真实实体，门 / 窗 / 家具用 <code>door</code> / <code>window</code> / <code>furniture</code>（非实体域，走同一套渲染路径）。它决定能绑哪些实体，也定义「状态长什么样」。
                 <b>浏览器里点一下台灯，真实世界的灯就亮了；HA 推回亮度 30%，3D 灯罩立刻微亮</b>——
                 控制（<code>click</code> → <code>call_service</code>）与呈现（<code>update</code> ← 状态推送）走的是同一条 WebSocket 长连接。
               </p>
@@ -1235,7 +1279,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
                 </div>
               </div>
               <p class="muted" style="font-size:12px;margin-top:6px">
-                ⚠️ 令牌会下发到浏览器用于直连 HA WebSocket，请只在可信内网使用。
+                ✅ HA 令牌由服务端代管、不下发浏览器；浏览器只连同源 WebSocket，摄像头等媒体图也走同源转发。想暴露到公网，在 compose 里加一组账号密码即可开启登录门禁（单账号、session 滑动续期、支持手机 App 扫码授权）。
               </p>
             </div>
 
@@ -1276,7 +1320,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
                 <span class="n">1</span>
                 <div><b>起服务</b>
                   <p><code>docker compose up -d --build</code>，或本地
-                    <code>npm install &amp;&amp; npm run client:build &amp;&amp; npm start</code>（首次需装依赖并构建前端）。</p>
+                    <code>npm install &amp;&amp; npm run watch</code>（根包无构建脚本；Docker 构建时自动跑前端 Vite 构建）。</p>
                 </div>
               </div>
               <div class="dstep">
@@ -1289,7 +1333,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
                 <span class="n">3</span>
                 <div><b>接入 AI</b>
                   <p>在 WorkBuddy 里添加 MCP 地址 <code>http://主机IP:8098/mcp/sse</code>，
-                    45 个工具全流程可用，一句话让 AI 把插件写出来。</p>
+                    46 个工具全流程可用，一句话让 AI 把插件写出来。</p>
                 </div>
               </div>
               <div class="dstep">

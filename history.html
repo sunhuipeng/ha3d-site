@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>开发历程 · HA 3D Home 生态的 8 天</title>
+  <title>开发历程 · HA 3D Home 生态的 25 天</title>
   <meta name="description"
-    content="HA 3D Home 生态的 8 天开发历程：8 天、40 次提交、2403 行开发日志、30 个 MCP 工具。人定方向、AI 落地、当天推翻当天改的完整时间线与决策对照。">
+    content="HA 3D Home 生态的 25 天开发历程：25 天、302 次提交、3924 行开发日志。人定方向、AI 落地、当天推翻当天改的完整时间线与决策对照。">
   <meta name="theme-color" content="#f7fafd">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="开发历程 · HA 3D Home 生态的 8 天">
-  <meta property="og:description" content="从一块 3D 地板到四个仓库：可视化端、插件开发台、AI 技能包、展示站。8 天时间线与 8 个被推翻的设计。">
+  <meta property="og:title" content="开发历程 · HA 3D Home 生态的 25 天">
+  <meta property="og:description" content="从一块 3D 地板到五个仓库：可视化端、插件开发台、AI 技能包、手机 App、展示站。25 天时间线与 8 个被推翻的设计。">
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css?v=20261118c">
@@ -21,7 +21,7 @@
        仅本页使用的组件样式：全部沿用 style.css 的变量与卡片语言
        ========================================================================== */
 
-    /* ---------- Hero 右侧：8 天日志清单 ---------- */
+    /* ---------- Hero 右侧：25 天日志清单 ---------- */
     .hx-days {
       border-radius: var(--radius);
       border: 1px solid var(--line-2);
@@ -122,7 +122,7 @@
       font-weight: 700;
     }
 
-    /* ---------- 四个项目卡 ---------- */
+    /* ---------- 项目卡 ---------- */
     .hx-projects {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -805,12 +805,12 @@
           <small>Build in Public</small>
         </a>
         <div class="nav-links">
-          <a href="#projects">四个项目</a>
-          <a href="#timeline">8 天时间线</a>
+          <a href="#projects">五个项目</a>
+          <a href="#timeline">25 天时间线</a>
           <a href="#decisions">决策对照</a>
           <a href="#phases">架构演进</a>
           <a href="#numbers">数据看板</a>
-          <a href="#after">11-06 之后</a>
+          <a href="#after">续篇 17 天</a>
           <a href="index.html">HA 3D Home</a>
           <a href="studio.html">插件工作台</a>
           <a href="https://gitee.com/sunhuip/ha-3d-home" target="_blank" rel="noopener" class="nav-gh"
@@ -828,13 +828,10 @@
             <div class="eyebrow rv">
               <b>BUILD IN PUBLIC</b>
               <span class="pulse-dot"></span>
-              2026-10-30 → 11-06 · 2403 行开发日志
-            </div>
-            <div class="rv" style="margin:12px 0 0;padding:9px 14px;border:1px solid rgba(47,107,240,.28);background:rgba(47,107,240,.06);border-radius:10px;font-size:12.5px;line-height:1.6;color:#3a5a86">
-              📌 本页是 <b>截至 2026-11-06 的历史快照</b>：下面的工具数 / 插件数 / 代码量都是当时实测值，之后 home 与 studio 又有不少演进，见文末<a href="#after" style="color:#2f6bf0">「11-06 之后」</a>。
+              2026-10-30 → 11-23 · 前 8 天 2403 行 / 全程 3924 行开发日志
             </div>
             <h1 class="rv" style="--d:.06s">
-              8 天，从一块地板<br><span class="grad">长成一整套 3D 生态</span>
+              25 天，从一块地板<br><span class="grad">长成一整套 3D 生态</span>
             </h1>
             <p class="lede rv" style="--d:.12s">
               一个人出思路和需求，<b>AI Agent 全程落地</b>：从「Home Assistant 3D 全屋智能控制中心」，
@@ -842,15 +839,15 @@
               没有一步到位，只有<b>当天推翻、当天重写</b>。
             </p>
             <div class="cta-row rv" style="--d:.18s">
-              <a class="btn primary" href="#timeline">看 8 天时间线 <span class="ar">→</span></a>
+              <a class="btn primary" href="#timeline">看 25 天时间线 <span class="ar">→</span></a>
               <a class="btn" href="#decisions">8 个被推翻的设计</a>
               <a class="btn" href="index.html">回到项目首页</a>
             </div>
             <div class="stats rv" style="--d:.27s">
-              <div class="stat"><b data-count="8">8</b><span>天</span></div>
-              <div class="stat"><b data-count="40">40</b><span>次提交</span></div>
-              <div class="stat"><b data-count="30">30</b><span>个 MCP 工具</span></div>
-              <div class="stat"><b data-count="2403">2403</b><span>行开发日志</span></div>
+              <div class="stat"><b data-count="25">25</b><span>天</span></div>
+              <div class="stat"><b data-count="302">302</b><span>次提交</span></div>
+              <div class="stat"><b data-count="46">46</b><span>个 MCP 工具</span></div>
+              <div class="stat"><b data-count="3924">3924</b><span>行开发日志</span></div>
             </div>
           </div>
 
@@ -858,7 +855,7 @@
             <div class="hx-days">
               <div class="hx-days-head">
                 <b>迭代节奏</b>
-                <span>8 个工作日 · 4 个仓库</span>
+                <span>25 天 · 5 个仓库</span>
               </div>
               <ol class="hx-daylist">
                 <li><i>01</i><b>10-30</b><span>从零到能用</span><em>8 轮</em></li>
@@ -869,6 +866,12 @@
                 <li><i>06</i><b>11-04</b><span>双线并进 + 建站</span><em>方案 B</em></li>
                 <li><i>07</i><b>11-05</b><span>架构收敛</span><em>一个入口</em></li>
                 <li><i>08</i><b>11-06</b><span>体验与工程化</span><em>配置锁</em></li>
+                <li><i>09</i><b>11-10</b><span>Vue / Express 重构</span><em>服务层</em></li>
+                <li><i>10</i><b>11-14</b><span>手机 App 立项</span><em>WebView</em></li>
+                <li><i>11</i><b>11-15</b><span>单页统一</span><em>去 ?type=</em></li>
+                <li><i>12</i><b>11-19</b><span>代理 + 门禁</span><em>安全</em></li>
+                <li><i>13</i><b>11-21</b><span>拾取分级</span><em>noPick</em></li>
+                <li><i>14</i><b>11-23</b><span>清理 + 官网补全</span><em>维护</em></li>
               </ol>
             </div>
           </div>
@@ -877,20 +880,20 @@
         <div class="tech-strip rv" style="--d:.3s">
           <span>记录来源</span>
           <span class="dotline"></span>
-          <span>8 天开发日志</span><span>git 提交</span><span>四个仓库实测</span>
+          <span>25 天开发日志</span><span>git 提交</span><span>五个仓库实测</span>
           <span>代码量 / 工具数 / 压缩收益</span>
         </div>
       </header>
 
-      <!-- ================= 四个项目 ================= -->
+      <!-- ================= 项目概览 ================= -->
       <section id="projects">
         <div class="sec">
           <div class="sec-head rv">
             <div class="kicker">概览</div>
             <h2>一个人出方向，<em>一整套生态落地</em></h2>
             <p class="sec-sub">
-              8 天、40 次提交、2403 行开发日志。最终沉淀成四个仓库：可视化端负责「住」，
-              开发台负责「造」，技能包负责「教 AI 怎么造」，展示站负责「讲清楚」。
+              25 天、302 次提交、3924 行开发日志。最终沉淀成五个仓库：可视化端负责「住」，
+              开发台负责「造」，技能包负责「教 AI 怎么造」，手机 App 负责「随身带」，展示站负责「讲清楚」。
             </p>
           </div>
 
@@ -932,7 +935,7 @@
                 <span class="hx-chip">Express</span>
                 <span class="hx-chip">Vue 3 + Vite</span>
                 <span class="hx-chip">SSE + WebSocket 中继</span>
-                <span class="hx-chip">30 个 MCP 工具</span>
+                <span class="hx-chip">46 个 MCP 工具</span>
               </div>
               <div class="hx-proj-meta">
                 <span>server <b>3111</b> 行</span>
@@ -964,23 +967,24 @@
 
             <article class="hx-proj rv" style="--d:.18s">
               <div class="hx-proj-top">
-                <span class="hx-proj-ic">🖥️</span>
+                <span class="hx-proj-ic">📱</span>
                 <div>
-                  <div class="hx-proj-name">ha3d-site</div>
-                  <div class="hx-proj-role">展示站 · 你正在看的这套页面</div>
+                  <div class="hx-proj-name">ha3d-app</div>
+                  <div class="hx-proj-role">手机端 · Android WebView 空壳</div>
                 </div>
-                <span class="hx-proj-port">纯静态</span>
+                <span class="hx-proj-port">独立仓库</span>
               </div>
-              <p>把项目讲清楚：首页带可交互的 CSS 3D 演示，工作台页讲 MCP 能力，本页讲 8 天怎么长出来的。无构建、无依赖。</p>
+              <p>把展示页装进沉浸式全屏：地址在设置页填，按 WiFi 判断在家 / 外出自动切换；扫码授权让别的设备免密登录，断网用离线副本兜底，宽屏还能用遥控器操作。</p>
               <div class="hx-chips">
-                <span class="hx-chip">HTML / CSS / JS</span>
-                <span class="hx-chip">无框架</span>
-                <span class="hx-chip">任意静态托管</span>
+                <span class="hx-chip">Android WebView</span>
+                <span class="hx-chip">Kotlin</span>
+                <span class="hx-chip">离线副本</span>
+                <span class="hx-chip">扫码授权</span>
               </div>
               <div class="hx-proj-meta">
-                <span>index <b>1306</b> 行</span>
-                <span>studio <b>944</b> 行</span>
-                <span>加上本页</span>
+                <span>Kotlin <b>2029</b> 行 / <b>8</b> 个文件</span>
+                <span>WebView 单例</span>
+                <span>TV 遥控</span>
               </div>
             </article>
           </div>
@@ -996,10 +1000,10 @@
       <section id="timeline">
         <div class="sec">
           <div class="sec-head rv">
-            <div class="kicker">8 天时间线</div>
+            <div class="kicker">25 天时间线</div>
             <h2>每天一次<em>方向修正</em></h2>
             <p class="sec-sub">
-              按开发日志逐日还原。不是功能清单，而是「这天想明白了什么、推翻了什么」。
+              按工作日志逐日还原（前 8 天为当时快照，Day 9–25 见文末续篇）。不是功能清单，而是「这天想明白了什么、推翻了什么」。
             </p>
           </div>
 
@@ -1285,7 +1289,7 @@
                 <p>外部 Agent + MCP，开发台只提供<b>可被调用的能力</b></p>
               </div>
               <div class="hx-row why"><span>为什么</span>
-                <p>生成能力属于 Agent，不属于开发台。拆开之后，模型随便换，工具集反而越做越实（现在 30 个）。</p>
+                <p>生成能力属于 Agent，不属于开发台。拆开之后，模型随便换，工具集反而越做越实（现在 46 个）。</p>
               </div>
             </article>
 
@@ -1321,7 +1325,7 @@
             <article class="hx-phase rv">
               <div class="hx-phase-k">阶段一 · Day 1-3</div>
               <h3>单机可视化</h3>
-              <p>浏览器直连 HA WebSocket，零依赖 Node 只做静态托管与持久化。核心是「2D 户型 → 3D 渲染 → 大屏展示」，设备与背景全部插件化。</p>
+              <p>当时的做法：浏览器直连 HA WebSocket，零依赖 Node 只做静态托管与持久化（现已改为服务端代理，见文末「11-19 安全」）。核心是「2D 户型 → 3D 渲染 → 大屏展示」，设备与背景全部插件化。</p>
               <div class="hx-flow">
                 <span>2D 户型</span><i>→</i><span>3D 全屋</span><i>→</i><span>大屏控制</span>
               </div>
@@ -1353,8 +1357,8 @@
         <div class="sec">
           <div class="sec-head rv">
             <div class="kicker">数据看板</div>
-            <h2>8 天里<em>能数出来的东西</em></h2>
-            <p class="sec-sub">全部来自仓库实测（代码行数、工具注册数、构建体积），不做估算。</p>
+            <h2>前 8 天里<em>能数出来的东西</em></h2>
+            <p class="sec-sub">以下为截至 11-06 的快照实测（代码行数、工具注册数、构建体积），不做估算；全程数字见页首。</p>
           </div>
 
           <div class="hx-nums">
@@ -1412,57 +1416,200 @@
       <section id="after">
         <div class="sec">
           <div class="sec-head rv">
-            <div class="kicker">后续进展</div>
-            <h2>11-06 之后，<em>又换了几挡</em></h2>
-            <p class="sec-sub">上面是前 8 天的快照。这里补一段同样由 AI 全程落地、但发生在「第 8 天之后」的关键变化，避免把旧数字当成现状。</p>
+            <div class="kicker">续篇 · Day 9–25</div>
+            <h2>11-07 → 11-23，<em>又跑了 17 天</em></h2>
+            <p class="sec-sub">前 8 天是产品成型的爆发期；这 17 天没停：从重构、清债到安全与体验，每天都按工作日志与 git 提交逐日补全。和上面一样，推翻与返工也照实写。</p>
           </div>
           <ol class="hx-tl rv">
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-07</b><span>家具包</span></div>
+              <div class="hx-tl-card">
+                <h3>家具包体系成型</h3>
+                <div class="hx-tags"><span class="hx-tag">catalog</span><span class="hx-tag dim">一个项目一个包</span></div>
+                <ul class="hx-list">
+                  <li>home 新增第三种可导入资源 <code>kind:catalog</code>（家具包），与插件包共用上传入口；家具 <code>type</code> 枚举收口到 <code>assets/catalog.json</code> 一处维护。</li>
+                  <li>家具包格式定为「一个项目 = 一个包」：<code>item.json</code> + 多个平铺 GLB；studio 上线家具项目独立编辑页与整包导出 / 发布。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-08</b><span>数据通道</span></div>
+              <div class="hx-tl-card">
+                <h3>背景插件拿到动态数据</h3>
+                <div class="hx-tags"><span class="hx-tag">onData</span><span class="hx-tag dim">色彩管线</span></div>
+                <ul class="hx-list">
+                  <li>确立 <code>fields</code> + <code>onData</code> 数据契约（用户拍板命名）：背景插件可按字段绑 HA 实体，内置背景加可运行样例；字段实体绑定收成「插件级一份」，同插件多样式共享、切样式不丢。</li>
+                  <li>预览与大屏色彩对齐：回退 three r147 legacy 管线，解决「预览好看、大屏发白」。背景天气插件接入真实天气联动。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-09</b><span>背景</span></div>
+              <div class="hx-tl-card">
+                <h3>天气拟物化与背景参数化</h3>
+                <div class="hx-tags"><span class="hx-tag">拟物天气</span><span class="hx-tag dim">houseY</span><span class="hx-tag dim">内网 registry</span></div>
+                <ul class="hx-list">
+                  <li>背景天空天气拟物化（太阳 / 云 / 线条雨滴）；新增房屋离地高度 <code>houseY</code> 与右侧「背景设置」面板，并修掉切楼层时背景不重绘、房屋画到平台外。</li>
+                  <li>按实际用到的 GLB 精简内置家具；Docker 发布改为推内网 registry（<code>192.168.31.16:4000</code>）。</li>
+                </ul>
+              </div>
+            </li>
             <li class="hx-tl-item rv">
               <div class="hx-tl-mark"><b>11-10</b><span>架构</span></div>
               <div class="hx-tl-card">
                 <h3>后端 Express 化 + 前端 Vite 构建</h3>
                 <div class="hx-tags"><span class="hx-tag">Express</span><span class="hx-tag dim">Vite</span><span class="hx-tag dim">服务层解耦</span></div>
                 <ul class="hx-list">
-                  <li>home 引入 Express 依赖、前端改 Vue 3 + Vite 双入口构建；服务层从 Vue 里拆出，可在 Vue 外单测。</li>
-                  <li>上面「零 npm 依赖」的口径到此为止。</li>
+                  <li>home 引入 Express 依赖、前端改 Vue 3 + Vite 双入口构建；服务层从 Vue 里拆出，可在 Vue 外单测，通过 <code>window</code> 桥接保留已发布插件的经典注册契约。</li>
+                  <li>上面「零 npm 依赖」的口径到此为止；一周内把重构出的编辑页空白等回归逐个修平。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-11</b><span>卡片引擎</span></div>
+              <div class="hx-tl-card">
+                <h3>卡片引擎极简声明式重构</h3>
+                <div class="hx-tags"><span class="hx-tag">cards()</span><span class="hx-tag dim">清债</span></div>
+                <ul class="hx-list">
+                  <li>home 全库死代码 / 逻辑碎片审计清理；卡片引擎按「极简声明式」重写，标题统一成电源开关，开关控件样式一致。</li>
+                  <li>卡片块间距与子卡化落地，为后面 <code>lock</code> / <code>is_on</code> 门控和自绘控件打底。</li>
                 </ul>
               </div>
             </li>
             <li class="hx-tl-item rv">
               <div class="hx-tl-mark"><b>11-12</b><span>GLB</span></div>
               <div class="hx-tl-card">
-                <h3>GLB 处理边界收口</h3>
-                <div class="hx-tags"><span class="hx-tag">静态文件</span><span class="hx-tag dim">AI 本地解析</span></div>
+                <h3>GLB 边界收口 + 单位口径</h3>
+                <div class="hx-tags"><span class="hx-tag">静态文件</span><span class="hx-tag dim">world unit</span><span class="hx-tag dim">AI 本地解析</span></div>
                 <ul class="hx-list">
-                  <li>studio 服务端只保留「按节点拆分」与「修材质发黑」两类写操作。</li>
-                  <li>顶点 / 包围盒 / 材质明细改由 AI 下载 GLB 到本地解析，服务端不再返回。</li>
+                  <li>定下跨项目长度单位口径：Three.js world unit 唯一，代码里禁止 cm/m 换算。studio 服务端只保留「按节点拆分」与「修材质发黑」两类写操作。</li>
+                  <li>顶点 / 包围盒 / 材质明细改由 AI 把 GLB 下载到本地解析，MCP 全面去掉 <code>saveTo</code>、列举类工具只回 items；删除类工具按项目类型拆分。</li>
                 </ul>
               </div>
             </li>
             <li class="hx-tl-item rv">
-              <div class="hx-tl-mark"><b>11-14/15</b><span>产品</span></div>
+              <div class="hx-tl-mark"><b>11-13</b><span>交互</span></div>
               <div class="hx-tl-card">
-                <h3>家具包 + 单页统一</h3>
-                <div class="hx-tags"><span class="hx-tag">catalog</span><span class="hx-tag dim">PanelApp</span><span class="hx-tag dim">去 ?type=</span></div>
+                <h3>卡片交互按版面分流</h3>
+                <div class="hx-tags"><span class="hx-tag">防误触</span><span class="hx-tag dim">lock 门控</span><span class="hx-tag dim">房间面板</span></div>
                 <ul class="hx-list">
-                  <li>studio 新增第三种项目类型 <code>catalog</code>（家具包）与 10 个家具专用 MCP 工具。</li>
-                  <li>home 删掉 <code>display.html</code>，PC / 手机 / 平板 / 空壳 App 统一走一个 <code>index.html</code>，按 1024px 断点切布局；<code>?type=</code> 参数彻底移除。</li>
+                  <li><code>range</code> 改自绘滑块（窄屏只认把手、宽屏可点轨道），<code>choice</code> 窄屏滑动预选、松手才提交；<code>lock</code> 字段落地（关机禁用但仍显示）。</li>
+                  <li>编辑页新增房间属性面板与 ↑↓ 排序；studio 卡片改纯展示，与 home 预览同口径。</li>
                 </ul>
               </div>
             </li>
             <li class="hx-tl-item rv">
-              <div class="hx-tl-mark"><b>11-15/17</b><span>收尾</span></div>
+              <div class="hx-tl-mark"><b>11-14</b><span>手机 App</span></div>
               <div class="hx-tl-card">
-                <h3>遥控模式与工程化收尾</h3>
-                <div class="hx-tags"><span class="hx-tag">TV 模式</span><span class="hx-tag dim">内网镜像仓库</span></div>
+                <h3>第五个仓库：Android 空壳 App</h3>
+                <div class="hx-tags"><span class="hx-tag">WebView</span><span class="hx-tag dim">沉浸式</span><span class="hx-tag dim">离线缓存</span></div>
                 <ul class="hx-list">
-                  <li>展示页加 TV / 遥控器方向键导航（<code>tvFocus.js</code>）。</li>
-                  <li>镜像改推内网仓库 <code>192.168.31.16:4000</code>；studio MCP 工具从 30 个增长到 45 个。</li>
+                  <li>新建 <code>ha3d-app</code>：一个 WebView 空壳全屏装下展示页，带 JS 桥、应用内服务器设置、离线副本与错误页；做鸿蒙 NEXT 兼容加固、沉浸式与安全区适配。</li>
+                  <li>同一天修 home 切楼层卡顿、补窄屏滚动惯性、加相机地面限位——大屏和手机一起打磨。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-15</b><span>单页统一</span></div>
+              <div class="hx-tl-card">
+                <h3>删掉第二套展示页，统一 PanelApp</h3>
+                <div class="hx-tags"><span class="hx-tag">PanelApp</span><span class="hx-tag dim">去 ?type=</span><span class="hx-tag dim">夜间模式</span></div>
+                <ul class="hx-list">
+                  <li>删除 PC 展板 <code>DisplayApp.vue</code>，PC / 手机 / 平板 / App 统一走 <code>PanelApp.vue</code>；彻底移除 <code>?type=</code> 参数，页面不读也不改写地址栏。</li>
+                  <li>展示项改为场景 / 脚本 / 实体拉平、单行横滚；夜间模式配色收敛（编辑页不参与暗色）；App 地址口径重构。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-16</b><span>切层</span></div>
+              <div class="hx-tl-card">
+                <h3>切楼层相位化重建</h3>
+                <div class="hx-tags"><span class="hx-tag">懒加载缓存</span><span class="hx-tag dim">按设备分级</span><span class="hx-tag dim">天气</span></div>
+                <ul class="hx-list">
+                  <li>慢设备切层从「整页卡住」改成相位化重建 + 按设备分级等待 + 加载层缓存；展示项加执行动效与实体域白名单。</li>
+                  <li>天气接入和风天气 QWeather、降水简报仅宽屏显示；App 壳层 7 项体验优化，屏幕常亮改为设置项。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-17</b><span>卡片类型</span></div>
+              <div class="hx-tl-card">
+                <h3>地图卡与 is_on 门控</h3>
+                <div class="hx-tags"><span class="hx-tag">image 卡</span><span class="hx-tag dim">is_on</span><span class="hx-tag dim">正式签名</span></div>
+                <ul class="hx-list">
+                  <li>home + studio 新增 <code>image</code> 卡片类型（扫地机地图）；home 卡片引擎加 <code>is_on</code> 门控（关机时整行隐藏）。</li>
+                  <li>App 配好正式签名与 release 构建；studio 完成科沃斯扫地机插件。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-18</b><span>建站 / 墙体</span></div>
+              <div class="hx-tl-card">
+                <h3>官网立项 + 整层墙体 CSG</h3>
+                <div class="hx-tags"><span class="hx-tag">site</span><span class="hx-tag dim">CSG</span><span class="hx-tag dim">2.0 探索</span></div>
+                <ul class="hx-list">
+                  <li>site 项目立项：先出更新审计报告，再落地三个页面（首页 / 工作台 / 开发历程）；同期试做 home-pro 2.0 全功能升级版。</li>
+                  <li>home 墙洞「隔断面」三次推翻后，最终改为整层墙体 CSG 一体绘制，用户确认「现在是对的」。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-19</b><span>安全</span></div>
+              <div class="hx-tl-card">
+                <h3>HA 服务端全代理 + 登录门禁</h3>
+                <div class="hx-tags"><span class="hx-tag">令牌代管</span><span class="hx-tag dim">扫码授权</span><span class="hx-tag dim">版本化缓存</span></div>
+                <ul class="hx-list">
+                  <li>浏览器改连同源 <code>/api/ha-ws</code>，HA 令牌留在服务端不再下发浏览器；摄像头媒体图也走同源 <code>/api/ha-media</code>，内外网行为一致。</li>
+                  <li>加一组账号密码即可开启单账号门禁（session 滑动续期、重启免重登），App 可扫码授权另一台设备登录；GLB 按 <code>?v=</code> 版本走 immutable 长缓存；App 地址策略简化为「选定 + 无探测」。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-20</b><span>启动 / 审查</span></div>
+              <div class="hx-tl-card">
+                <h3>启动序列拆三段 + 三路代码审查</h3>
+                <div class="hx-tags"><span class="hx-tag">信号版</span><span class="hx-tag dim">P0–P3</span><span class="hx-tag dim">路径穿越</span></div>
+                <ul class="hx-list">
+                  <li>展示页启动从一条 await 链拆成「数据 → 等 HA 首个 change → 建 3D」三段，慢设备非 3D 区域不再被 3D 重建阻塞；固定延迟多版实测后定稿信号版。</li>
+                  <li>home / studio / app 三路审查并落地：修 P0 鉴权绕过（<code>/%63ustom/</code> 编码穿透）、zip-slip、路径穿越递归删库、缓存永不失效等一批高危 bug，同时清死代码与碎片。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-21</b><span>拾取</span></div>
+              <div class="hx-tl-card">
+                <h3>拾取分级语义 + 正式服修插件</h3>
+                <div class="hx-tags"><span class="hx-tag">noPick / pickBlock</span><span class="hx-tag dim">三段式宽窄屏</span></div>
+                <ul class="hx-list">
+                  <li>点灯周边光效误开关：定下两级拾取规范——贴本体的光效打 <code>noPick</code>（跳过继续找本体），飘离本体的动效打 <code>pickBlock</code>（命中即整条射线作废）；写进 home 开发文档与技能包，并经正式服 MCP 修好 4 个插件发布。</li>
+                  <li>宽窄屏判据从纯宽度升级为三段式（宽 ≥ 1024，或宽 ≥ 768 且高 ≥ 450 且宽高比 ≥ 1.3），修掉横屏大屏被误判；App 锁定竖屏。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-22</b><span>数据更丰富</span></div>
+              <div class="hx-tl-card">
+                <h3>历史曲线 + 房间温湿度</h3>
+                <div class="hx-tags"><span class="hx-tag">24h 曲线</span><span class="hx-tag dim">房间标签</span><span class="hx-tag dim">按需加载</span></div>
+                <ul class="hx-list">
+                  <li>数据卡悬停 / 点击看 HA 近 24 小时历史曲线（数值折线 / 枚举阶梯，SVG 手画无图表库）；房间可绑温湿度实体，在 3D 房心显示独立读数标签。</li>
+                  <li>展示页按项目实际用到的样式按需加载插件脚本；服务端三个高频接口（project / catalog / plugins）改为内存缓存、只在安装或保存时失效。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-23</b><span>维护工具</span></div>
+              <div class="hx-tl-card">
+                <h3>清理未用插件 + 官网补全</h3>
+                <div class="hx-tags"><span class="hx-tag">卸载接口</span><span class="hx-tag dim">逐样式引用</span><span class="hx-tag dim">历程补全</span></div>
+                <ul class="hx-list">
+                  <li>编辑页导入弹窗加「清理未使用插件 / 家具包」：逐样式标引用，有引用则删除按钮禁用；配 <code>POST /api/uninstall</code> 只删 <code>custom/</code> 目录，与内存缓存联动失效。软件版本已支持亮 / 暗模式截图。</li>
+                  <li>官网对照各项目逐页纠错补漏：HA 连接方式、MCP 工具数、App 地址口径、暗色模式等全部对齐现状；本页开发历程补全到今天。</li>
                 </ul>
               </div>
             </li>
           </ol>
-          <p class="rv" style="margin-top:18px;font-size:12.5px;color:var(--muted,#6d8095)">说明：本段为截至 2026-11-18 的补充，数据以各项目当前 README 为准。</p>
+          <p class="rv" style="margin-top:18px;font-size:12.5px;color:var(--muted,#6d8095)">来源说明：Day 1–8 为截至 2026-11-06 的详细快照（其中工具数 / 插件数为当时实测）；Day 9–25 按 11-07 → 11-23 的每日工作日志与五个仓库 git 提交记录逐日补全（提交 message 无语义，故以每日日志为准、提交文件交叉核对）。现状数字以各项目当前 README 为准。</p>
         </div>
       </section>
 
@@ -1475,21 +1622,21 @@
           <div class="foot-brand">
             <span class="roof">📜</span>
             <b style="font-size:16px">开发历程</b>
-            <span class="muted" style="font-size:12px">· HA 3D Home 生态的 8 天</span>
+            <span class="muted" style="font-size:12px">· HA 3D Home 生态的 25 天</span>
           </div>
           <div class="foot-note">
-            内容来自 8 天开发日志（2403 行）与四个仓库的实测数据：
-            <a href="index.html">HA 3D Home</a> · <a href="studio.html">插件工作台</a> · ha3d-skill · 本站。
+            内容来自 25 天开发日志（3924 行）与五个仓库的实测数据：
+            <a href="index.html">HA 3D Home</a> · <a href="studio.html">插件工作台</a> · ha3d-skill · ha3d-app · 本站。
           </div>
           <div class="foot-meta">纯静态页面 · 无构建 · 与 HA 3D Home 官网同款风格</div>
         </div>
         <div class="foot-links">
-          <a href="#projects">四个项目</a>
+          <a href="#projects">五个项目</a>
           <a href="#timeline">时间线</a>
           <a href="#decisions">决策对照</a>
           <a href="#phases">架构演进</a>
           <a href="#numbers">数据看板</a>
-          <a href="#after">11-06 之后</a>
+          <a href="#after">续篇 17 天</a>
           <a href="index.html">HA 3D Home</a>
           <a href="studio.html">插件工作台</a>
         </div>
