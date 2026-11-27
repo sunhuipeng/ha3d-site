@@ -915,16 +915,22 @@
   ha3d-plugin-studio:
     image: docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-plugin-studio:latest
     container_name: ha3d-plugin-studio
-    ports:
-      - <span class="s">"8098:8098"</span>
-    volumes:
-      - <span class="s">"./data:/data"</span>          <span class="c"># 插件项目 + 全局配置</span>
-    environment:
-      NODE_ENV: production
-      PORT: <span class="n">8098</span>
-      HA3D_STUDIO_DATA_DIR: /data     <span class="c"># 数据目录走卷</span>
     restart: unless-stopped
-    mem_limit: 256m                  <span class="c"># 拆 GLB / 打包时略吃内存</span></pre>
+    ports:
+      - <span class="s">"8098:8098"</span>             <span class="c"># 编辑台 + MCP 同端口（/mcp/sse）</span>
+    volumes:
+      - <span class="s">"./data:/data"</span>            <span class="c"># 插件项目（projects/）+ 全局配置（config.json），升级镜像不丢</span>
+    environment:
+      NODE_ENV: production          <span class="c"># 生产模式</span>
+      PORT: <span class="n">8098</span>                    <span class="c"># 容器内监听端口，与 ports 映射右侧一致</span>
+      HA3D_STUDIO_DATA_DIR: /data   <span class="c"># 数据目录挂载点</span>
+      <span class="c"># DEBUG: "mcp,ws"             # 可选：打开 MCP 会话 / WS 连接日志，默认静默</span>
+      <span class="c">#</span>
+      <span class="c"># MCP 接入地址：http://主机IP:8098/mcp/sse （WorkBuddy 里添加这个地址即可）</span>
+      <span class="c"># 发布目标：在页面设置里填 remote.host：</span>
+      <span class="c">#   Mac/Windows 容器访问宿主机 ha-3d-home → http://host.docker.internal:8099</span>
+      <span class="c">#   Linux      容器访问宿主机 ha-3d-home → http://宿主机内网IP:8099</span>
+    mem_limit: <span class="n">256m</span>                 <span class="c"># GLB 拆分 / 打包时会多吃一些内存</span></pre>
               <div style="padding:16px 18px 18px;border-top:1px solid var(--line)"
                >
                 <p class="muted" style="margin:0 0 10px;font-size:12.5px">

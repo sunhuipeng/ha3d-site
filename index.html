@@ -1292,13 +1292,28 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
   ha-3d-home:
     image: docker.cnb.cool/sunhuipeng/ha3d-images/ha-3d-home:latest
     container_name: ha-3d-home
-    ports:
-      - <span class="s">"8099:8099"</span>
-    volumes:
-      - <span class="s">"$PWD/data:/data"</span>       <span class="c"># 连接配置 + 户型项目</span>
-      - <span class="s">"$PWD/custom:/custom"</span>   <span class="c"># 自定义模型与插件</span>
     restart: unless-stopped
-    mem_limit: 128m                 <span class="c"># 实际占用 50–60MB</span></pre>
+    ports:
+      - <span class="s">"8099:8099"</span>             <span class="c"># 对外唯一入口（宿主机 8099 → 容器 PORT）</span>
+    volumes:
+      - <span class="s">"./data:/data"</span>            <span class="c"># 连接配置 + 户型项目 + 贴图；首启自动补默认配置</span>
+      - <span class="s">"./custom:/custom"</span>        <span class="c"># 自定义模型与插件（models/ plugins/），升级不丢</span>
+                                    <span class="c"># 内置 assets 不挂载，直接用镜像自带的，升级镜像即升级资产</span>
+    environment:
+      NODE_ENV: production          <span class="c"># 生产模式：默认不打印日志</span>
+      HA3D_LOG: <span class="s">"0"</span>                 <span class="c"># 排查时改成 "1" 打开日志</span>
+      PORT: <span class="n">8099</span>                    <span class="c"># 容器内监听端口，与 ports 映射右侧一致</span>
+      HA3D_DATA_DIR: /data          <span class="c"># 数据目录在容器内的挂载点</span>
+
+      <span class="c"># ---- 登录门禁（可选；两项都设才启用，删掉/注释任一项 → 免登录）----</span>
+      <span class="c"># HA3D_AUTH_USER: admin</span>
+      <span class="c"># HA3D_AUTH_PASS_HASH: scrypt:&lt;saltHex&gt;:&lt;hashHex&gt;   # 优先于明文密码</span>
+      <span class="c"># HA3D_SESSION_DAYS: 7       # 默认 7 天，滑动续期</span>
+      <span class="c"># TRUST_XFF: "1"             # 仅反向代理场景：采信 X-Forwarded-For</span>
+
+      <span class="c"># ---- 居控中枢地址（可选）----</span>
+      <span class="c"># HA3D_AUTOMATION_URL: http://192.168.31.16:8100   # 跨容器用宿主机内网 IP + 映射端口</span>
+    mem_limit: <span class="n">128m</span>                 <span class="c"># 内存上限（实际占用约 40~60MB）</span></pre>
               <div style="padding: 16px 18px 18px; border-top: 1px solid var(--line);">
                 <p class="muted" style="margin:0 0 10px;font-size:12.5px">公开镜像，无需登录，amd64 + arm64 多架构：</p>
                 <pre class="code code-lite" style="font-size: 11.5px;">docker pull docker.cnb.cool/sunhuipeng/ha3d-images/ha-3d-home:latest
@@ -1354,16 +1369,22 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
   ha3d-plugin-studio:
     image: docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-plugin-studio:latest
     container_name: ha3d-plugin-studio
-    ports:
-      - <span class="s">"8098:8098"</span>
-    volumes:
-      - <span class="s">"./data:/data"</span>          <span class="c"># 插件项目 + 全局配置</span>
-    environment:
-      NODE_ENV: production
-      PORT: <span class="n">8098</span>
-      HA3D_STUDIO_DATA_DIR: /data     <span class="c"># 数据目录走卷</span>
     restart: unless-stopped
-    mem_limit: 256m                  <span class="c"># 拆 GLB / 打包时略吃内存</span></pre>
+    ports:
+      - <span class="s">"8098:8098"</span>             <span class="c"># 编辑台 + MCP 同端口（/mcp/sse）</span>
+    volumes:
+      - <span class="s">"./data:/data"</span>            <span class="c"># 插件项目（projects/）+ 全局配置（config.json），升级镜像不丢</span>
+    environment:
+      NODE_ENV: production          <span class="c"># 生产模式</span>
+      PORT: <span class="n">8098</span>                    <span class="c"># 容器内监听端口，与 ports 映射右侧一致</span>
+      HA3D_STUDIO_DATA_DIR: /data   <span class="c"># 数据目录挂载点</span>
+      <span class="c"># DEBUG: "mcp,ws"             # 可选：打开 MCP 会话 / WS 连接日志，默认静默</span>
+      <span class="c">#</span>
+      <span class="c"># MCP 接入地址：http://主机IP:8098/mcp/sse （WorkBuddy 里添加这个地址即可）</span>
+      <span class="c"># 发布目标：在页面设置里填 remote.host：</span>
+      <span class="c">#   Mac/Windows 容器访问宿主机 ha-3d-home → http://host.docker.internal:8099</span>
+      <span class="c">#   Linux      容器访问宿主机 ha-3d-home → http://宿主机内网IP:8099</span>
+    mem_limit: <span class="n">256m</span>                 <span class="c"># GLB 拆分 / 打包时会多吃一些内存</span></pre>
               <div style="padding:16px 18px 18px;border-top:1px solid var(--line)">
                 <p class="muted" style="margin:0 0 10px;font-size:12.5px">公开镜像，无需登录，amd64 + arm64 多架构：</p>
                 <pre class="code code-lite" style="font-size:11.5px">docker pull docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-plugin-studio:latest

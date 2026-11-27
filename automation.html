@@ -457,18 +457,31 @@ powerGate.<span class="f">watch</span>((satisfied) =&gt; {
                 docker-compose.yml
               </div>
               <pre class="code">services:
-  automation:
-    <span class="s">image</span>: docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-automation:latest
+  ha3d-automation:
+    image: docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-automation:latest
     container_name: ha3d-automation
+    restart: unless-stopped
     ports:
-      - <span class="s">"8100:8100"</span>
+      - <span class="s">"8100:8100"</span>             <span class="c"># 管理页 + MCP（/mcp/sse）同端口</span>
     volumes:
-      - <span class="s">"$PWD/data:/data"</span>       <span class="c"># 脚本版本 / 上下文 / 日志</span>
-      - <span class="s">"/etc/localtime:/etc/localtime:ro"</span>
+      - <span class="s">"./data:/data"</span>            <span class="c"># 脚本版本 / 上下文 / 运行日志 / HA 连接配置，升级镜像不丢</span>
+      - <span class="s">"/etc/localtime:/etc/localtime:ro"</span>   <span class="c"># 与宿主机同一时钟，脚本里的「现在」按本地时间算</span>
     environment:
-      HA3D_AUTOMATION_DATA_DIR: <span class="s">/data</span>
-      EXECUTION_MODE: <span class="s">worker</span>   <span class="c"># fork / inprocess / worker</span>
-    restart: unless-stopped</pre>
+      NODE_ENV: production
+      PORT: <span class="n">8100</span>                    <span class="c"># 容器内监听端口，与 ports 映射右侧一致</span>
+      HA3D_AUTOMATION_DATA_DIR: /data
+      TZ: Asia/Shanghai             <span class="c"># 时区兜底（即使没挂 localtime 也正确）</span>
+      <span class="c"># 脚本执行方式三选一：</span>
+      <span class="c">#   inprocess = 单进程（最省内存，全部脚本在主进程 vm 内执行）；</span>
+      <span class="c">#   fork      = 每脚本一个子进程（默认，进程级隔离最硬）；</span>
+      <span class="c">#   worker    = 每脚本一个线程（OS 抢占式调度 + 强杀，内存居中）。</span>
+      EXECUTION_MODE: <span class="s">inprocess</span>
+      <span class="c"># HA 地址与 token 也可覆盖（默认读 /data/config.json）：</span>
+      <span class="c"># HA_URL: http://192.168.31.16:8123</span>
+      <span class="c"># HA_TOKEN: &lt;long-lived-token&gt;</span>
+      <span class="c"># MCP 地址：http://主机IP:8100/mcp/sse （WorkBuddy 里添加这个地址即可接入 AI）</span>
+      <span class="c"># 注意：正式实例不要设 HA3D_DEV_MODE（那会让全部写操作只记日志）。</span>
+    mem_limit: <span class="n">256m</span></pre>
             </div>
           </div>
 
