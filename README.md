@@ -1,6 +1,6 @@
 # HA 3D Home · 项目展示页
 
-[HA 3D Home](https://github.com/sunhuipeng/ha-3d-home) 的项目展示站：把一个「轻量级 Home Assistant 3D 全屋智能控制中心」讲清楚——它能做什么、长什么样、怎么用插件扩展。共三个页面：`index.html`（项目介绍）、`studio.html`（插件开发台）、`history.html`（开发历程）。
+[HA 3D Home](https://github.com/sunhuipeng/ha-3d-home) 的项目展示站：把一个「轻量级 Home Assistant 3D 全屋智能控制中心」讲清楚——它能做什么、长什么样、怎么用插件扩展。共四个页面：`index.html`（项目介绍）、`studio.html`（插件开发台）、`automation.html`（自动化执行平台）、`history.html`（开发历程）。
 
 纯静态 HTML / CSS / JavaScript，无构建、无依赖、无 CDN，双击任意页面就能打开，也可以直接丢到任意静态托管。
 
@@ -30,6 +30,7 @@
 | 插件工作台 | Studio 的 MCP 能力与 AI 生成流程简介（46 个工具，含家具包） |
 | 部署 | Docker compose 与推内网镜像仓库两种方式；HA 令牌不下发浏览器、可选登录门禁 |
 | `studio.html` | 插件开发台介绍：核心能力（含独立技能包）、快速开始、MCP 工具、部署 |
+| `automation.html` | 自动化执行平台介绍：两个痛点、三模式验证链、管理面板真实截图、MCP + 内置 Skill、生态联动、公开镜像部署 |
 | `history.html` | 8 天开发历程快照（截至 11-06）+「11-06 之后」补充段（截至 11-23） |
 
 ## 目录结构
@@ -38,7 +39,11 @@
 ha3d-site/
 ├── index.html          # 项目介绍页（全部文案）
 ├── studio.html         # 插件开发台介绍页
+├── automation.html     # 自动化执行平台介绍页
 ├── history.html        # 8 天开发历程 + 后续进展
+├── assets/
+│   ├── automation-topology.webp  # 居控中枢全局运行拓扑截图（压缩）
+│   └── automation-detail.webp    # 居控中枢单脚本详情截图（压缩）
 ├── css/style.css       # 全部样式（亮色主题，含 3D 演示动画）
 ├── js/
 │   ├── main.js         # 页面交互：轮播、标注联动、页签、数字滚动、插件筛选
@@ -67,7 +72,7 @@ python3 -m http.server 8000
 
 | 想改的东西 | 位置 |
 | --- | --- |
-| 文案、标题、插件卡片 | `index.html` / `studio.html` / `history.html` |
+| 文案、标题、插件卡片 | `index.html` / `studio.html` / `automation.html` / `history.html` |
 | 配色、间距、圆角 | `css/style.css` 顶部的 `:root` 变量 |
 | 首屏轮播截图 | `index.html` 中 `.carousel` 里的 `.c-slide`，图片放 `assets/` |
 | 演示大屏的户型、家具、设备 | `js/demo.js` 顶部的 `PLAN` / `FURN` / `floors` |
@@ -83,7 +88,7 @@ python3 -m http.server 8000
 - Android 空壳 App：仓库内网地址 `http://fnos.local:4000/sunhuipeng/ha3d-app.git`（暂无公开地址）
 - 本站设计、编码与调试：由 [WorkBuddy](https://www.workbuddy.cn) 完成
 
-> 注：各项目本地仓库 remote 指向内网 `fnos.local:4000`，以上为对外公开地址口径（App 除外）；统一对外地址时记得同步三个页面里的 Gitee 链接。
+> 注：各项目本地仓库 remote 指向内网 `fnos.local:4000`，以上为对外公开地址口径（App 除外）；统一对外地址时记得同步相关页面里的 Gitee 链接。
 
 ## 说明
 

@@ -58,6 +58,7 @@
           <a href="#mcp" class="">MCP 工具</a>
           <a href="#deploy" class="">部署</a>
           <a href="history.html">开发历程</a>
+          <a href="automation.html">→ 居控中枢</a>
           <a href="index.html">← 返回 HA 3D Home</a>
           <a href="https://gitee.com/sunhuip/ha3d-plugin-studio" target="_blank" rel="noopener" class="nav-gh"
             aria-label="Gitee 源码仓库">Gitee</a>
@@ -848,8 +849,8 @@
             <div class="kicker">开始部署</div>
             <h2>一条命令，<em
                >在自己家里跑起来</em></h2>
-            <p class="sec-sub">单容器、一条 <code
-               >docker compose up -d --build</code> 起来。挂一个卷（插件项目），升级镜像不丢数据。
+            <p class="sec-sub">公开镜像免登录拉取，amd64 + arm64 多架构。单容器、一条 <code
+               >docker compose up -d</code> 起来。挂一个卷（插件项目），升级镜像不丢数据。
             </p>
           </div>
 
@@ -866,7 +867,7 @@
                 <span class="n">1</span>
                 <div><b>起服务</b>
                   <p><code
-                     >docker compose up -d --build</code>，或本地 <code
+                     >docker compose up -d</code>（自动拉取公开镜像），或本地 <code
                      >npm install &amp;&amp; npm run watch</code>（根包无构建脚本；Docker 构建时自动跑前端 Vite 构建）。
                   </p>
                 </div>
@@ -912,8 +913,7 @@
               <pre class="code"
                >services:
   ha3d-plugin-studio:
-    build: .
-    image: ha3d-plugin-studio:latest
+    image: docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-plugin-studio:latest
     container_name: ha3d-plugin-studio
     ports:
       - <span class="s">"8098:8098"</span>
@@ -928,9 +928,9 @@
               <div style="padding:16px 18px 18px;border-top:1px solid var(--line)"
                >
                 <p class="muted" style="margin:0 0 10px;font-size:12.5px">
-                  推内网镜像仓库（默认 linux/arm64，自动升版）：</p>
-                <pre class="code code-lite" style="font-size:11.5px">npm run push:image:arm64
-<span class="c"># → 192.168.31.16:4000/sunhuipeng/ha3d-plugin-studio:&lt;version&gt;</span></pre>
+                  拉取公开镜像（免登录，amd64 + arm64 自动适配）：</p>
+                <pre class="code code-lite" style="font-size:11.5px">docker pull docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-plugin-studio:latest
+<span class="c"># 同一公开仓库，点「制品」看全部 tag</span></pre>
               </div>
             </div>
           </div>
@@ -938,14 +938,14 @@
           <div class="rv"
             style="margin-top:22px;padding:14px 18px;border:1px solid rgba(240,166,63,.35);background:rgba(240,166,63,.07);border-radius:12px;font-size:13px;line-height:1.7;color:#8a5300"
            >
-            📦 <b style="color:#b96a06">两种方式部署</b>：拉代码后本地执行
+            📦 <b style="color:#b96a06">公开镜像直接部署</b>：上面 compose 已填好 CNB 公开镜像地址，无需登录、amd64 + arm64 多架构，
             <code
               style="font-size:12px;padding:1px 7px;border-radius:6px;background:#f1f6fd;border:1px solid var(--line)"
-             >docker compose up -d --build</code>
-            或 <code
+             >docker compose up -d</code>
+            自动拉取；更新用 <code
               style="font-size:12px;padding:1px 7px;border-radius:6px;background:#f1f6fd;border:1px solid var(--line)"
-             >npm run push:image:arm64</code>
-            推到内网镜像仓库后 pull 起容器；首次推需 docker login 192.168.31.16:4000。步骤见上面。
+             >docker compose pull &amp;&amp; docker compose up -d</code>。镜像仓库
+            <a href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener" style="color:#b96a06">cnb.cool/sunhuipeng/ha3d-images</a>，点「制品」查看全部 tag。想从源码自己构建，把 compose 的 <code>image:</code> 换回 <code>build: .</code> 再拉代码即可。
           </div>
         </div>
       </section>
@@ -974,6 +974,7 @@
           <a href="#mcp">MCP 工具</a>
           <a href="#deploy">部署</a>
           <a href="history.html">开发历程</a>
+          <a href="automation.html">居控中枢</a>
           <a href="index.html">HA 3D Home</a>
           <a href="https://gitee.com/sunhuip/ha3d-plugin-studio" target="_blank" rel="noopener"
            >Gitee</a>

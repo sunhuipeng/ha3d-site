@@ -39,7 +39,8 @@
           <a href="#adapt">设备适配</a>
           <a href="#dev">开发者</a>
           <a href="#plugins" class="">插件库</a>
-          <a href="#studio" class="active" aria-current="true">插件工作台</a>
+          <a href="studio.html">插件工作台</a>
+          <a href="automation.html">居控中枢</a>
           <a href="history.html">开发历程</a>
           <a href="https://gitee.com/sunhuip/ha-3d-home" target="_blank" rel="noopener" class="nav-gh" aria-label="Gitee 源码仓库">
             Gitee
@@ -96,7 +97,6 @@
                 <div class="c-slide active"><img src="assets/hero-1-editor-entities.webp" alt="2D 户型编辑 · 实体列表与设备卡片" fetchpriority="high"></div>
                 <div class="c-slide"><img src="assets/hero-2-3d-cards.webp" alt="3D 预览 · 设备卡片实时联动" loading="lazy"></div>
                 <div class="c-slide"><img src="assets/hero-3-display-light.webp" alt="大屏展示 · 亮色模式" loading="lazy"></div>
-                <div class="c-slide"><img src="assets/hero-4-display-night.webp" alt="大屏展示 · 夜间模式" loading="lazy"></div>
                 <button class="c-arrow prev" aria-label="上一张">‹</button>
                 <button class="c-arrow next" aria-label="下一张">›</button>
                 <div class="c-dots"></div>
@@ -1245,7 +1245,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
           <div class="sec-head rv">
             <div class="kicker">开始部署</div>
             <h2>两个项目，<em>都在自己家里跑起来</em></h2>
-            <p class="sec-sub">都是单容器、一条  起来。Home 挂两个卷（户型 + 自定义插件），Studio 挂一个卷（插件项目），升级镜像都不丢数据。<code data-pnid-children="3gUpdr06YBOv0PUkAI0DWs" style="-webkit-user-drag:none !important">docker compose up -d --build</code></p>
+            <p class="sec-sub">都是单容器、一条 <code data-pnid-children="3gUpdr06YBOv0PUkAI0DWs" style="-webkit-user-drag:none !important">docker compose up -d</code> 起来。Home 挂两个卷（户型 + 自定义插件），Studio 挂一个卷（插件项目），升级镜像都不丢数据。</p>
           </div><div class="dsplit rv" style="-webkit-user-drag:none !important">
             <span class="dnum" style="-webkit-user-drag:none !important">01</span>
             <b style="-webkit-user-drag:none !important">HA 3D Home</b>
@@ -1257,7 +1257,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
               <div class="dstep">
                 <span class="n">1</span>
                 <div><b>起服务</b>
-                  <p><code>docker compose up -d --build</code>，或本地 <code>npm install &amp;&amp; npm run serve</code>（后端 8077，热重启）。</p>
+                  <p><code>docker compose up -d</code>（公开镜像自动拉取），或本地 <code>npm install &amp;&amp; npm run serve</code>（后端 8077，热重启）。</p>
                 </div>
               </div>
               <div class="dstep">
@@ -1290,8 +1290,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
               </div>
               <pre class="code" style="">services:
   ha-3d-home:
-    build: .
-    image: ha-3d-home:latest
+    image: docker.cnb.cool/sunhuipeng/ha3d-images/ha-3d-home:latest
     container_name: ha-3d-home
     ports:
       - <span class="s">"8099:8099"</span>
@@ -1301,10 +1300,9 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
     restart: unless-stopped
     mem_limit: 128m                 <span class="c"># 实际占用 50–60MB</span></pre>
               <div style="padding: 16px 18px 18px; border-top: 1px solid var(--line);">
-                <p class="muted" style="margin:0 0 10px;font-size:12.5px">推内网镜像仓库（默认 linux/arm64，自动升版）：</p>
-                <pre class="code code-lite" style="font-size: 11.5px;">npm run push:image:arm64
-<span class="c"># → 192.168.31.16:4000/sunhuipeng/ha-3d-home:&lt;version&gt;</span>
-<span class="c">#   目标机 docker compose pull 后 up -d 即可</span></pre>
+                <p class="muted" style="margin:0 0 10px;font-size:12.5px">公开镜像，无需登录，amd64 + arm64 多架构：</p>
+                <pre class="code code-lite" style="font-size: 11.5px;">docker pull docker.cnb.cool/sunhuipeng/ha3d-images/ha-3d-home:latest
+<span class="c"># 公开仓库：cnb.cool/sunhuipeng/ha3d-images（点「制品」看全部 tag）</span></pre>
               </div>
             </div>
           </div>
@@ -1319,7 +1317,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
               <div class="dstep">
                 <span class="n">1</span>
                 <div><b>起服务</b>
-                  <p><code>docker compose up -d --build</code>，或本地
+                  <p><code>docker compose up -d</code>（公开镜像自动拉取），或本地
                     <code>npm install &amp;&amp; npm run watch</code>（根包无构建脚本；Docker 构建时自动跑前端 Vite 构建）。</p>
                 </div>
               </div>
@@ -1354,8 +1352,7 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
               </div>
               <pre class="code">services:
   ha3d-plugin-studio:
-    build: .
-    image: ha3d-plugin-studio:latest
+    image: docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-plugin-studio:latest
     container_name: ha3d-plugin-studio
     ports:
       - <span class="s">"8098:8098"</span>
@@ -1368,15 +1365,15 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
     restart: unless-stopped
     mem_limit: 256m                  <span class="c"># 拆 GLB / 打包时略吃内存</span></pre>
               <div style="padding:16px 18px 18px;border-top:1px solid var(--line)">
-                <p class="muted" style="margin:0 0 10px;font-size:12.5px">推内网镜像仓库（默认 linux/arm64，自动升版）：</p>
-                <pre class="code code-lite" style="font-size:11.5px">npm run push:image:arm64
-<span class="c"># → 192.168.31.16:4000/sunhuipeng/ha3d-plugin-studio:&lt;version&gt;</span></pre>
+                <p class="muted" style="margin:0 0 10px;font-size:12.5px">公开镜像，无需登录，amd64 + arm64 多架构：</p>
+                <pre class="code code-lite" style="font-size:11.5px">docker pull docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-plugin-studio:latest
+<span class="c"># 同一公开仓库，点「制品」看全部 tag</span></pre>
               </div>
             </div>
           </div>
 
           <div class="rv" style="margin-top:22px;padding:14px 18px;border:1px solid rgba(240,166,63,.35);background:rgba(240,166,63,.07);border-radius:12px;font-size:13px;line-height:1.7;color:#8a5300">
-            📦 <b style="color:#b96a06">两种方式部署</b>：拉代码后本地 <code style="font-size: 12px; padding: 1px 7px; border-radius: 6px; background: rgb(241, 246, 253); border: 1px solid var(--line);">docker compose up -d --build</code>；或用 <code style="font-size: 12px; padding: 1px 7px; border-radius: 6px; background: rgb(241, 246, 253); border: 1px solid var(--line);">npm run push:image:arm64</code> 推到内网镜像仓库，目标机 pull 后起容器。首次推需 <code>docker login 192.168.31.16:4000</code>，并把该地址加进 Docker 的 insecure-registries。Studio 的部署说明也在 <a href="studio.html#deploy" style="color:#b96a06">插件工作台</a> 页面单独提供。
+            📦 <b style="color:#b96a06">公开镜像直接部署</b>：上面两段 compose 已填好 CNB 公开镜像地址，无需登录、amd64 + arm64 多架构，<code style="font-size: 12px; padding: 1px 7px; border-radius: 6px; background: rgb(241, 246, 253); border: 1px solid var(--line);">docker compose up -d</code> 自动拉取；更新用 <code style="font-size: 12px; padding: 1px 7px; border-radius: 6px; background: rgb(241, 246, 253); border: 1px solid var(--line);">docker compose pull &amp;&amp; docker compose up -d</code>。镜像仓库 <a href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener" style="color:#b96a06">cnb.cool/sunhuipeng/ha3d-images</a>，点「制品」查看全部 tag。想从源码自己构建，把 compose 的 <code>image:</code> 换回 <code>build: .</code> 再拉代码即可。Studio 的更多说明见 <a href="studio.html#deploy" style="color:#b96a06">插件工作台</a>，Automation 见 <a href="automation.html" style="color:#b96a06">居控中枢</a>。
           </div>
         </div>
       </section>
@@ -1407,7 +1404,8 @@ ctx.animate(dt =&gt; hinge.rotation.y += (t - hinge.rotation.y) * dt * <span cla
           <a href="#adapt">设备适配</a>
           <a href="#dev">开发者</a>
           <a href="#plugins">插件库</a>
-          <a href="#studio">插件工作台</a>
+          <a href="studio.html">插件工作台</a>
+          <a href="automation.html">居控中枢</a>
           <a href="history.html">开发历程</a>
           <a href="#deploy">部署</a>
           <a href="https://gitee.com/sunhuip/ha-3d-home" target="_blank" rel="noopener">Gitee</a>

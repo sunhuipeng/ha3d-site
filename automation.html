@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HA 3D Automation · HA 自动化执行平台</title>
+  <meta name="description"
+    content="把 HA 原生自动化与 Node-RED 写不了的复杂逻辑，收敛成一个可版本管理、可仿真、可影子验证的 JavaScript 脚本。仿真秒级验逻辑，影子跟随真实家居只记日志，确认后才发布正式版。"
+   >
+  <meta name="theme-color" content="#f7fafd">
+  <meta name="color-scheme" content="light">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E"
+   >
+  <link rel="stylesheet" href="css/style.css?v=20261118c">
+  <style id="__dm_no_drag_style__">
+    * {
+      -webkit-user-drag: none !important;
+    }
+  </style>
+  <style>
+    /* 本页专用：沿用全局 CSS 变量，不新建视觉体系 */
+    .steps.modes { grid-template-columns: repeat(3, 1fr); }
+    .steps.modes::before { left: 8%; right: 8%; }
+    .mode-note {
+      margin-top: 18px; padding: 15px 20px; border-radius: 12px;
+      border: 1px solid rgba(247,171,46,.28);
+      background: linear-gradient(100deg, rgba(247,171,46,.09), rgba(91,140,255,.06));
+      font-size: 13.5px; color: var(--text-2); line-height: 1.7;
+    }
+    .mode-note b { color: var(--amber-2); }
+    .pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px; }
+    .pain {
+      border-radius: 16px; border: 1px solid var(--line); background: var(--card-2);
+      padding: 22px 24px; box-shadow: var(--shadow);
+    }
+    .pain .ic {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      font-size: 17px; background: rgba(247,171,46,.1);
+      border: 1px solid rgba(247,171,46,.22); margin-bottom: 14px;
+    }
+    .pain h3 { margin: 10px 0 14px; font-size: 16px; }
+    .pain h3 span { font-size: 11px; color: var(--dim); font-weight: 600; margin-left: 8px; }
+    .pain .row { display: flex; gap: 12px; margin-top: 10px; align-items: flex-start; }
+    .pain .lab {
+      flex: none; width: 44px; text-align: center; padding: 3px 0; border-radius: 6px;
+      font-size: 10px; font-weight: 700;
+    }
+    .pain .lab.bad { background: #fff1f0; color: #c2410c; }
+    .pain .lab.good { background: #e6f9f2; color: #0a9668; }
+    .pain p { margin: 2px 0 0; font-size: 13px; line-height: 1.65; color: var(--text-2); }
+    .cmp {
+      margin-top: 18px; display: grid; grid-template-columns: 110px repeat(3, 1fr);
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff;
+    }
+    .cmp > div { padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); line-height: 1.5; }
+    .cmp > div:nth-last-child(-n+4) { border-bottom: 0; }
+    .cmp .hd { background: #f6f9fc; font-weight: 700; color: var(--text); font-size: 12px; }
+    .cmp .win { background: rgba(10,150,104,.055); color: var(--text); font-weight: 600; }
+    .panel-shot { margin-top: 20px; }
+    .panel-shot + .panel-shot { margin-top: 26px; }
+    @media (max-width: 860px) {
+      .steps.modes, .pain-grid { grid-template-columns: 1fr; }
+      .cmp { grid-template-columns: 90px repeat(3, 1fr); font-size: 11px; }
+    }
+  </style>
+</head>
+
+<body style="">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <div class="grain"></div>
+  <div class="wrap">
+
+    <!-- ================= 导航 ================= -->
+    <nav class="nav scrolled" id="nav">
+      <div class="nav-in">
+        <a class="brand" href="#top">
+          <span class="roof">🧠</span>
+          HA 3D Automation
+          <small>居控中枢</small>
+        </a>
+        <div class="nav-links">
+          <a href="#why">为什么需要</a>
+          <a href="#modes">三模式</a>
+          <a href="#panel">管理面板</a>
+          <a href="#ai">AI 开发</a>
+          <a href="#deploy">部署</a>
+          <a href="history.html">开发历程</a>
+          <a href="index.html">← 返回 HA 3D Home</a>
+          <a href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener" class="nav-gh"
+            aria-label="公开镜像仓库">镜像仓库</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero" id="top">
+        <div class="hero-in">
+          <div class="hero-copy">
+            <div class="eyebrow rv">
+              <b>AUTOMATION</b>
+              <span class="pulse-dot"></span>
+              HA 自动化执行平台
+              <em class="ew-tag">全程由 WorkBuddy 开发</em>
+            </div>
+            <h1 class="rv" style="--d:.06s">
+              让复杂的自动化，<br><span class="grad"
+               >回到一个脚本里</span>
+            </h1>
+            <p class="lede rv" style="--d:.12s">
+              把 HA 原生写不了的复杂逻辑，收敛成<b>一个可版本管理的 JavaScript 脚本</b>。
+              仿真秒级验逻辑，影子跟随真实家居变化<b>只记日志不下发</b>，
+              你确认无误后才发布正式版——<b>写错一个阈值，最坏只是日志多一行。</b>
+            </p>
+            <div class="cta-row rv" style="--d:.18s">
+              <a class="btn primary" href="#modes">看三模式验证链 <span class="ar"
+                 >→</span></a>
+              <a class="btn" href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener"
+               >
+                公开镜像仓库
+              </a>
+            </div>
+            <div class="stats rv" style="--d:.27s">
+              <div class="stat"><b data-count="3"
+                 >3</b><span>种验证模式</span></div>
+              <div class="stat"><b data-count="25"
+                 >25</b><span>个 MCP 工具</span></div>
+              <div class="stat"><b data-count="3"
+                 >3</b><span>种执行模式</span></div>
+              <div class="stat"><b data-count="0"
+                 >0</b><span>影子期误下发</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art rv" style="--d:.1s">
+            <div class="hero-shot">
+              <img src="assets/automation-topology.webp"
+                alt="居控中枢管理面板：左侧脚本列表，右侧全局运行拓扑"
+                style="width:100%;display:block">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= 为什么需要 ================= -->
+      <section id="why">
+        <div class="sec">
+          <div class="sec-head rv">
+            <div class="kicker">为什么需要它</div>
+            <h2>两个痛点，<em>一个收敛点</em></h2>
+            <p class="sec-sub">不是又造一个自动化工具，而是把「复杂逻辑到底写在哪」这件事重新定下来。以前散在多个自动化与节点连线里的东西，现在收在一个脚本文件里。</p>
+          </div>
+
+          <div class="pain-grid">
+            <article class="pain rv" style="--d:.08s">
+              <div class="ic">🧩</div>
+              <h3>HA 原生写不了复杂逻辑 <span>YAML 的表达力天花板</span></h3>
+              <div class="row"><span class="lab bad">以前</span>
+                <p>多条件裁决、跨设备联动、滑动窗口防抖、脚本间依赖——YAML 表达不了，只能拆成多个子自动化互相配合，靠 <code>input_boolean</code> 之类辅助实体传状态。状态散落各处、触发时序难保证，改一处要逐个检查所有相关自动化。</p>
+              </div>
+              <div class="row"><span class="lab good">现在</span>
+                <p>一个 JavaScript 脚本写完整裁决：<code>ctx.hold</code> 管持续确认与回落，<code>ctx.task.*</code> 管跨脚本依赖，<code>ctx.global/local</code> 管状态。一个脚本一个职责，改动即新版本。</p>
+              </div>
+            </article>
+
+            <article class="pain rv" style="--d:.16s">
+              <div class="ic">🔗</div>
+              <h3>Node-RED 拖节点太重 <span>画布即逻辑的代价</span></h3>
+              <div class="row"><span class="lab bad">以前</span>
+                <p>节点即逻辑、连线即流程。逻辑一复杂，画布上几十个节点互相缠绕，改需求要顺着线捋半天；连线是私有格式，没有版本 diff、难复用、更难自动回归，<code>function</code> 节点里的代码同样游离在版本管理之外。</p>
+              </div>
+              <div class="row"><span class="lab good">现在</span>
+                <p>去掉「画布即逻辑」：执行真相是带版本号的脚本源码，<code>flow.json</code> 只是从脚本反推的只读投影。改逻辑 = 改代码 + 升版本，git 友好、可 diff、可测试。</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="cmp rv">
+            <div class="hd">对比维度</div><div class="hd">HA 原生自动化</div><div class="hd">Node-RED</div><div class="hd win">本项目</div>
+            <div>表达方式</div><div>YAML 配置</div><div>拖节点 + 连线</div><div class="win">JavaScript 脚本</div>
+            <div>状态放哪</div><div>辅助实体散落</div><div>节点内部 / 全局变量</div><div class="win">ctx.global / local，一处可见</div>
+            <div>版本 diff</div><div>靠人工记忆</div><div>私有格式，难 diff</div><div class="win">每个版本即源码，天然 git 友好</div>
+            <div>回归测试</div><div>基本靠手动</div><div>难自动回归</div><div class="win">仿真世界 + 批量断言</div>
+            <div>上线风险</div><div>改完直接生效</div><div>改完直接生效</div><div class="win">影子先只记日志，确认后才下发</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 三模式 ================= -->
+      <section id="modes">
+        <div class="sec">
+          <div class="sec-head rv">
+            <div class="kicker">三模式验证链</div>
+            <h2>先快后真，<em>设备零风险</em></h2>
+            <p class="sec-sub">每个脚本从开发到上线走同一条固定路线：仿真验逻辑，影子验实战，正式才接管设备。顺序不能倒、不能跳。</p>
+          </div>
+
+          <div class="steps modes">
+            <div class="step rv" style="--d:0s">
+              <div class="n">01</div>
+              <h3>仿真 simulate</h3>
+              <p>虚拟世界（虚拟实体表 + 虚拟时钟）里跑：快进 30 秒只是一句 <code>advance</code>，注入实体状态、逐条断言写意图。几分钟跑完整套回归，不碰任何真实设备。</p>
+              <div class="meta">→ 秒级验证逻辑对不对</div>
+            </div>
+            <div class="step rv" style="--d:.08s">
+              <div class="n">02</div>
+              <h3>影子 shadow</h3>
+              <p>挂上真实 HA，照常监听实体变动、做真实裁决——但<b>写操作只记日志不下发</b>。在真实数据、真实时序下看日志反馈，确认逻辑在实战里也正确。</p>
+              <div class="meta">→ 跟着日常家居变化实战验证</div>
+            </div>
+            <div class="step rv" style="--d:.16s">
+              <div class="n">03</div>
+              <h3>正式 production</h3>
+              <p>写操作才真正下发控制设备。只有影子验证通过、<b>用户显式确认后</b>才允许发布；发布前后版本共存，出问题可回滚。</p>
+              <div class="meta">→ 确认无误，才接管设备</div>
+            </div>
+          </div>
+
+          <div class="mode-note rv">
+            💡 固定顺序：<b>仿真 → 影子 → 正式</b>。写错一个阈值，最坏结果只是影子日志里多一行错误记录，<b>而不是家里的灯乱闪</b>。影子阶段设备照常使用，不受任何影响。
+          </div>
+
+          <div class="feat-grid rv" style="margin-top:24px">
+            <div class="feat"><div class="ic">🔄</div><h3>重启恢复</h3><p>服务重启后按运行意图清单自动恢复实例，不用手动把每个脚本再起一遍。</p></div>
+            <div class="feat"><div class="ic">📡</div><h3>断线挂起</h3><p>HA 连接断开时自动挂起写操作，重连后继续，不会在失联状态下盲目下发。</p></div>
+            <div class="feat"><div class="ic">🛡️</div><h3>实体删除自动暂停</h3><p>脚本引用的实体被删掉后自动暂停该脚本，恢复后自动继续，避免带着无效实体跑。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 管理面板 ================= -->
+      <section id="panel">
+        <div class="sec">
+          <div class="sec-head rv">
+            <div class="kicker">管理面板</div>
+            <h2>脚本、拓扑、日志，<em>一屏看全</em></h2>
+            <p class="sec-sub">不是命令行玩具。左侧列出常驻自动化与一次性动作 / 场景，右侧是只读运行拓扑、结构化日志与脚本源码；影子与正式版本并存，谁在跑、跑的哪一版一眼看清。</p>
+          </div>
+
+          <figure class="shot panel-shot rv">
+            <div class="shot-frame">
+              <img src="assets/automation-topology.webp" loading="lazy"
+                alt="全局运行拓扑：左侧脚本列表，右侧四个独立子图，节点代表脚本、实体与上下文"
+                style="cursor:zoom-in">
+            </div>
+            <figcaption class="cap"><b>全局运行拓扑</b> · 所有脚本、仅正式通道、按共享实体与上下文连成依赖链 <span class="url">:8100</span></figcaption>
+          </figure>
+
+          <figure class="shot panel-shot rv">
+            <div class="shot-frame">
+              <img src="assets/automation-detail.webp" loading="lazy"
+                alt="单脚本详情：流程图展示触发、条件、延时与动作，下方运行拓扑列出依赖实体和上下文"
+                style="cursor:zoom-in">
+            </div>
+            <figcaption class="cap"><b>单脚本详情</b> · 影子版本可反复改，进入仿真 / 发布正式 / 停止都在这一屏 <span class="url">:8100</span></figcaption>
+          </figure>
+
+          <p class="muted rv" style="font-size:12px;margin-top:14px">
+            两张截图均来自管理面板实际运行界面（为网页加载做了压缩）；节点、日志与写意图都来自运行时真实数据。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= AI 开发 ================= -->
+      <section id="ai">
+        <div class="sec">
+          <div class="dm-band rv" aria-hidden="true">
+            <div class="dm-row">
+              <span class="dm-item dm-b"><i></i><b>automation_list_scripts</b>脚本清单与运行状态</span>
+              <span class="dm-item dm-g"><i></i><b>automation_submit_script</b>提交即 AST 校验</span>
+              <span class="dm-item dm-o"><i></i><b>automation_sim_run_steps</b>批量用例 + 逐条断言</span>
+              <span class="dm-item dm-b"><i></i><b>automation_get_logs</b>影子 / 正式日志分开看</span>
+              <span class="dm-item dm-p"><i></i><b>automation_publish_script</b>影子转正式，需确认</span>
+              <span class="dm-item dm-b"><i></i><b>automation_list_scripts</b>脚本清单与运行状态</span>
+              <span class="dm-item dm-g"><i></i><b>automation_submit_script</b>提交即 AST 校验</span>
+              <span class="dm-item dm-o"><i></i><b>automation_sim_run_steps</b>批量用例 + 逐条断言</span>
+            </div>
+            <div class="dm-row dm-row2">
+              <span class="dm-item dm-o"><i></i><b>automation_switch_verify_mode</b>仿真 / 跟随真实切换</span>
+              <span class="dm-item dm-g"><i></i><b>automation_sim_advance</b>虚拟时钟快进</span>
+              <span class="dm-item dm-b"><i></i><b>automation_list_entities</b>只读实体快照</span>
+              <span class="dm-item dm-p"><i></i><b>automation_get_context</b>只读上下文</span>
+              <span class="dm-item dm-o"><i></i><b>automation_rollback</b>回滚成新影子版本</span>
+              <span class="dm-item dm-o"><i></i><b>automation_switch_verify_mode</b>仿真 / 跟随真实切换</span>
+              <span class="dm-item dm-g"><i></i><b>automation_sim_advance</b>虚拟时钟快进</span>
+              <span class="dm-item dm-b"><i></i><b>automation_list_entities</b>只读实体快照</span>
+            </div>
+            <div class="dm-row dm-row3">
+              <span class="dm-item dm-p"><i></i><b>automation_trigger_script</b>按次触发动作 / 场景</span>
+              <span class="dm-item dm-b"><i></i><b>automation_guard_status</b>兜底健康检查</span>
+              <span class="dm-item dm-g"><i></i><b>automation_sim_export</b>导出回归用例</span>
+              <span class="dm-item dm-o"><i></i><b>automation_select_script</b>面板选中并打开</span>
+              <span class="dm-item dm-b"><i></i><b>automation_refresh_panel</b>刷新面板数据</span>
+              <span class="dm-item dm-p"><i></i><b>automation_trigger_script</b>按次触发动作 / 场景</span>
+              <span class="dm-item dm-b"><i></i><b>automation_guard_status</b>兜底健康检查</span>
+              <span class="dm-item dm-g"><i></i><b>automation_sim_export</b>导出回归用例</span>
+            </div>
+          </div>
+
+          <div class="sec-head rv">
+            <div class="kicker">AI 开发</div>
+            <h2>25 个工具，<em>让 Agent 自己写脚本</em></h2>
+            <p class="sec-sub">脚本不是给用户手写的——内置 MCP Server 把读写、仿真、发布全流程开放给 AI 助手。配套的技能包把「怎么写才对」固化成流程，小白只要把需求说清楚。</p>
+          </div>
+
+          <div class="feat-grid rv">
+            <div class="feat" style="--d:.08s">
+              <div class="ic">🤖</div>
+              <h3>MCP Server <span>25 个工具</span></h3>
+              <p>SSE 端点 <code>http://&lt;主机IP&gt;:8100/mcp/sse</code>，15 个只读 + 8 个受控写 + 2 个面板控制。写操作必须 <code>confirmed: true</code> 显式确认，危险的直接调服务默认关闭。</p>
+            </div>
+            <div class="feat" style="--d:.14s">
+              <div class="ic">📘</div>
+              <h3>仓库内置 skill <span>需求摘要卡</span></h3>
+              <p>Automation 自带 <code>skill/</code> 技能包（不依赖 ha3d-skill）：AI 先帮你梳理东一句西一句的需求，产出一张「需求摘要卡」让你确认，再画设计稿、写代码、跑仿真、提影子。每道关卡都要你点头，不会悄悄自作主张。</p>
+            </div>
+            <div class="feat" style="--d:.2s">
+              <div class="ic">🧪</div>
+              <h3>用例可沉淀 <span>可回归</span></h3>
+              <p>仿真用例能导出成 JSON 存档，下次改完脚本一键重放，写意图全序列比对。僃改坏阈值会在发布前就暴露，而不是等家里设备乱动才发现。</p>
+            </div>
+          </div>
+
+          <div class="code-card rv" style="margin-top:26px">
+            <div class="code-head">
+              <span class="dots"><i></i><i></i><i></i></span>
+              热水器大功率规避 · script.js（节选）
+            </div>
+            <pre class="code"><span class="c">// 双边迟滞：满足 3 秒置位，不满足 30 秒才回落</span>
+<span class="k">const</span> powerGate = ctx.<span class="f">hold</span>({
+  expect: (raw) =&gt; raw.a &lt;= <span class="s">800</span> &amp;&amp; raw.b === <span class="s">'off'</span>,
+  satisfyMs: <span class="s">3000</span>,
+  unsatisfyMs: <span class="s">30000</span>
+});
+ctx.<span class="f">watch</span>([aPowerEid, bSwitchEid], <span class="k">async</span> () =&gt; {
+  powerGate.value = {
+    a: <span class="k">await</span> ctx.ha.<span class="f">num</span>(aPowerEid, <span class="s">0</span>),
+    b: <span class="k">await</span> ctx.ha.<span class="f">state</span>(bSwitchEid)
+  };                <span class="c">// 实体变化 → 写 raw，hold 自己计时</span>
+});
+powerGate.<span class="f">watch</span>((satisfied) =&gt; {
+  <span class="k">if</span> (satisfied) ctx.<span class="f">write</span>(<span class="s">'cutPower'</span>, <span class="s">'大功率规避'</span>, <span class="s">'n_gate'</span>);
+});</pre>
+          </div>
+          <p class="muted rv" style="font-size:12px;margin-top:10px">
+            脚本里的判据、阈值和动作语义始终由脚本自己决定；框架只收「每个脚本都重复写」的样板逻辑。影子模式下这里的 <code>ctx.write</code> 只记日志。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 生态联动 ================= -->
+      <section id="ecosystem">
+        <div class="sec">
+          <div class="sec-head rv">
+            <div class="kicker">生态联动</div>
+            <h2>四个项目，<em>一套智能家居</em></h2>
+            <p class="sec-sub">Home 负责展示与控制，Studio 负责造插件和家具（由 ha3d-skill 驱动），Automation 负责管自动化逻辑（用自己仓库内置的技能包）。它们共用同一套 HA 实体与 MDI 图标。</p>
+          </div>
+
+          <div class="arch rv">
+            <svg viewBox="0 0 1000 360" role="img" aria-label="四个项目的关系：ha3d-skill 只服务 Studio，Automation 用仓库内置技能包，Home 通过服务端代理联动 Automation">
+              <defs>
+                <marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0 0L8 4L0 8z" fill="#94a3b8"/>
+                </marker>
+                <marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0 0L8 4L0 8z" fill="#2563eb"/>
+                </marker>
+              </defs>
+              <g font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+                <rect x="365" y="16" width="270" height="58" rx="13" fill="#4f46e5"/>
+                <text x="500" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">ha3d-skill</text>
+                <text x="500" y="60" text-anchor="middle" font-size="10.5" fill="#ddd6fe">只服务 Studio · 配置锁 / 差异同步 / GLB 解析</text>
+
+                <path d="M500 74V136" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ar2)"/>
+
+                <rect x="70" y="142" width="270" height="96" rx="13" fill="#fff" stroke="#bfdbfe" stroke-width="1.5"/>
+                <text x="205" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">ha-3d-home</text>
+                <text x="205" y="193" text-anchor="middle" font-size="10.5" fill="#45607c">3D 全屋可视化 + 控制面板</text>
+                <text x="205" y="213" text-anchor="middle" font-size="10" fill="#7b8fa6">展示 · 点击设备 · 触发动作场景</text>
+
+                <rect x="365" y="142" width="270" height="96" rx="13" fill="#fff" stroke="#fde68a" stroke-width="1.5"/>
+                <text x="500" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">ha3d-plugin-studio</text>
+                <text x="500" y="193" text-anchor="middle" font-size="10.5" fill="#45607c">插件与家具开发台</text>
+                <text x="500" y="213" text-anchor="middle" font-size="10" fill="#7b8fa6">装配 GLB · 实时预览 · 一键发布</text>
+
+                <rect x="660" y="142" width="270" height="96" rx="13" fill="#fff" stroke="#a7f3d0" stroke-width="1.5"/>
+                <text x="795" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">ha3d-automation</text>
+                <text x="795" y="193" text-anchor="middle" font-size="10.5" fill="#45607c">自动化执行平台（本页）</text>
+                <text x="795" y="213" text-anchor="middle" font-size="10" fill="#7b8fa6">脚本版本 · 三模式验证 · 兜底恢复</text>
+                <text x="795" y="232" text-anchor="middle" font-size="9" fill="#0a9668">内置 skill/skill · 需求梳理 → 仿真 → 影子</text>
+
+                <!-- Home → Automation 走卡片下方通道，不穿过中间的 Studio 卡片 -->
+                <path d="M205 238V262H795V240" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#ar3)" class="flow-dash"/>
+                <rect x="286" y="252" width="428" height="20" rx="5" fill="#fff"/>
+                <text x="500" y="266" text-anchor="middle" font-size="10" fill="#2563eb">GET /api/actions · POST /api/script/:id/trigger（服务端代理）</text>
+
+                <rect x="205" y="294" width="590" height="46" rx="11" fill="#f6f9fc" stroke="#e4ebf2"/>
+                <text x="500" y="313" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d1b2f">Home 编辑页勾选动作 / 场景 → 展示页直接触发</text>
+                <text x="500" y="331" text-anchor="middle" font-size="10" fill="#7b8fa6">影子通道的写操作仍被硬拦截，外部平台绕不过三模式验证链</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="muted rv" style="font-size:12.5px;margin-top:14px">
+            Home 不直连 Automation，而是由服务端代理两个最小接口，内网地址不出服务端；动作与场景在 Home 的编辑页里勾选即可成为展示项，手机、平板和大屏都能点。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 部署 ================= -->
+      <section id="deploy">
+        <div class="sec">
+          <div class="sec-head rv">
+            <div class="kicker">开始部署</div>
+            <h2>一条命令，<em>在自己家里跑起来</em></h2>
+            <p class="sec-sub">公开镜像免登录拉取，amd64 + arm64 多架构。单容器、挂一个数据卷，脚本、版本、上下文和日志都在里面，升级镜像不丢数据。</p>
+          </div>
+
+          <div class="dsplit rv">
+            <span class="dnum">01</span>
+            <b>HA 3D Automation</b>
+            <span class="dmeta">居控中枢 · 8100 · data 一个卷 · 内置 MCP Server · 25 个工具</span>
+          </div>
+
+          <div class="deploy-grid">
+            <div class="deploy-steps rv">
+              <div class="dstep">
+                <span class="n">1</span>
+                <div><b>启动服务</b>
+                  <p>把右侧 <code>docker-compose.yml</code> 保存下来，执行 <code>docker compose up -d</code> 即可（自动拉取公开镜像，无需登录，amd64 / arm64 自动适配）。更新用 <code>docker compose pull &amp;&amp; docker compose up -d</code>。</p>
+                </div>
+              </div>
+              <div class="dstep">
+                <span class="n">2</span>
+                <div><b>连上 HA</b>
+                  <p>浏览器打开 <code>http://主机IP:8100</code>，右上角「配置」填 HA 地址与长期访问令牌；页面会显示 HA 已连接、WS 已连接。</p>
+                </div>
+              </div>
+              <div class="dstep">
+                <span class="n">3</span>
+                <div><b>让 AI 写第一条脚本</b>
+                  <p>在 WorkBuddy 里添加 MCP 地址 <code>http://主机IP:8100/mcp/sse</code>，装好配套技能包，把需求说清楚——先仿真、再影子，确认后才发布。</p>
+                </div>
+              </div>
+              <p class="muted" style="font-size:12px;margin-top:6px">
+                💡 数据卷 <code>./data</code> 存脚本版本 / 上下文 / 日志 / HA 连接配置，<code>/etc/localtime</code> 挂载保证时区一致。执行模式可用 <code>EXECUTION_MODE</code> 选 fork / inprocess / worker；影子脚本强制独立 worker，不跟随这个设置。
+              </p>
+            </div>
+
+            <div class="code-card rv" style="--d: .08s;">
+              <div class="code-head">
+                <span class="dots"><i></i><i></i><i></i></span>
+                docker-compose.yml
+              </div>
+              <pre class="code">services:
+  automation:
+    <span class="s">image</span>: docker.cnb.cool/sunhuipeng/ha3d-images/ha3d-automation:latest
+    container_name: ha3d-automation
+    ports:
+      - <span class="s">"8100:8100"</span>
+    volumes:
+      - <span class="s">"$PWD/data:/data"</span>       <span class="c"># 脚本版本 / 上下文 / 日志</span>
+      - <span class="s">"/etc/localtime:/etc/localtime:ro"</span>
+    environment:
+      HA3D_AUTOMATION_DATA_DIR: <span class="s">/data</span>
+      EXECUTION_MODE: <span class="s">worker</span>   <span class="c"># fork / inprocess / worker</span>
+    restart: unless-stopped</pre>
+            </div>
+          </div>
+
+          <div class="mode-note rv" style="margin-top:26px">
+            📦 另外两个镜像也在同一个公开仓库：<a href="index.html">ha-3d-home</a>（展示与控制）、<a href="studio.html">ha3d-plugin-studio</a>（插件开发台）。仓库地址：<a href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener">cnb.cool/sunhuipeng/ha3d-images</a>，点顶部「制品」查看全部镜像与 tag。
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= 页脚 ================= -->
+    <footer>
+      <div class="foot-in">
+        <div>
+          <div class="foot-brand">
+            <span class="roof">🧠</span>
+            <b style="font-size:16px">HA 3D Automation</b>
+            <span class="muted" style="font-size:12px">· HA 自动化执行平台</span>
+          </div>
+          <div class="foot-note">
+            把复杂逻辑收敛成一个可版本管理的脚本：仿真验逻辑、影子验实战、确认后才发布正式版。
+            与 <a href="index.html">HA 3D Home</a>、<a href="studio.html">Plugin Studio</a> 配套使用。
+          </div>
+          <div class="foot-meta">纯静态展示页 · 与 HA 3D Home 官网同款风格</div>
+        </div>
+        <div class="foot-links">
+          <a href="#why">为什么需要</a>
+          <a href="#modes">三模式</a>
+          <a href="#panel">管理面板</a>
+          <a href="#ai">AI 开发</a>
+          <a href="#deploy">部署</a>
+          <a href="history.html">开发历程</a>
+          <a href="index.html">HA 3D Home</a>
+          <a href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener">镜像仓库</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="js/main.js?v=20261118b"></script>
+</body>
+
+</html>
