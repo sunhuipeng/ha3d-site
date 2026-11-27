@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>开发历程 · HA 3D Home 生态的 25 天</title>
+  <title>开发历程 · HA 3D Home 生态的 29 天</title>
   <meta name="description"
-    content="HA 3D Home 生态的 25 天开发历程：25 天、302 次提交、3924 行开发日志。人定方向、AI 落地、当天推翻当天改的完整时间线与决策对照。">
+    content="HA 3D Home 生态的 29 天开发历程：前 25 天 302 次提交、3924 行开发日志，续篇 4 天落地居控中枢。人定方向、AI 落地、当天推翻当天改的完整时间线与决策对照。">
   <meta name="theme-color" content="#f7fafd">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="开发历程 · HA 3D Home 生态的 25 天">
-  <meta property="og:description" content="从一块 3D 地板到五个仓库：可视化端、插件开发台、AI 技能包、手机 App、展示站。25 天时间线与 8 个被推翻的设计。">
+  <meta property="og:title" content="开发历程 · HA 3D Home 生态的 29 天">
+  <meta property="og:description" content="从一块 3D 地板到六个仓库：可视化端、插件开发台、AI 技能包、手机 App、展示站、居控中枢。29 天时间线与 8 个被推翻的设计。">
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css?v=20261118c">
@@ -21,7 +21,7 @@
        仅本页使用的组件样式：全部沿用 style.css 的变量与卡片语言
        ========================================================================== */
 
-    /* ---------- Hero 右侧：25 天日志清单 ---------- */
+    /* ---------- Hero 右侧：29 天日志清单 ---------- */
     .hx-days {
       border-radius: var(--radius);
       border: 1px solid var(--line-2);
@@ -782,6 +782,36 @@
       }
     }
 
+    /* 顶部导航：明确但不冗长的标签 + 禁止折行，避免窄屏时挤成多行 */
+    .nav .nav-in {
+      gap: 18px;
+    }
+
+    .nav-links {
+      gap: 0;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      padding: 7px 9px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 761px) and (max-width: 980px) {
+      .nav-in {
+        gap: 12px;
+        padding: 12px 18px;
+      }
+
+      .nav-links {
+        font-size: 13px;
+      }
+
+      .nav-links a {
+        padding: 6px 7px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .hx-proj,
       .hx-daylist li {
@@ -805,15 +835,15 @@
           <small>Build in Public</small>
         </a>
         <div class="nav-links">
-          <a href="#projects">五个项目</a>
-          <a href="#timeline">25 天时间线</a>
+          <a href="#projects">项目概览</a>
+          <a href="#timeline">29天时间线</a>
           <a href="#decisions">决策对照</a>
           <a href="#phases">架构演进</a>
           <a href="#numbers">数据看板</a>
-          <a href="#after">续篇 17 天</a>
-          <a href="index.html">HA 3D Home</a>
+          <a href="#after">续篇17天</a>
+          <a href="#automation">居控中枢</a>
+          <a href="index.html">3D Home</a>
           <a href="studio.html">插件工作台</a>
-          <a href="automation.html">居控中枢</a>
           <a href="https://gitee.com/sunhuip/ha-3d-home" target="_blank" rel="noopener" class="nav-gh"
             aria-label="Gitee 源码仓库">Gitee</a>
           <a href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener" class="nav-gh"
@@ -831,23 +861,23 @@
             <div class="eyebrow rv">
               <b>BUILD IN PUBLIC</b>
               <span class="pulse-dot"></span>
-              2026-10-30 → 11-23 · 前 8 天 2403 行 / 全程 3924 行开发日志
+              2026-10-30 → 11-27 · 前 8 天 2403 行 / 全程 3924+ 行开发日志
             </div>
             <h1 class="rv" style="--d:.06s">
-              25 天，从一块地板<br><span class="grad">长成一整套 3D 生态</span>
+              29 天，从一块地板<br><span class="grad">长成一整套 3D 生态</span>
             </h1>
             <p class="lede rv" style="--d:.12s">
               一个人出思路和需求，<b>AI Agent 全程落地</b>：从「Home Assistant 3D 全屋智能控制中心」，
-              长出可视化端（home）→ 图形化插件开发台 + MCP（studio）→ AI 技能包（skill）→ 展示站（site）。
+              长出可视化端（home）→ 图形化插件开发台 + MCP（studio）→ AI 技能包（skill）→ 展示站（site）→ 居控中枢（automation）。
               没有一步到位，只有<b>当天推翻、当天重写</b>。
             </p>
             <div class="cta-row rv" style="--d:.18s">
-              <a class="btn primary" href="#timeline">看 25 天时间线 <span class="ar">→</span></a>
+              <a class="btn primary" href="#timeline">看 29 天时间线 <span class="ar">→</span></a>
               <a class="btn" href="#decisions">8 个被推翻的设计</a>
               <a class="btn" href="index.html">回到项目首页</a>
             </div>
             <div class="stats rv" style="--d:.27s">
-              <div class="stat"><b data-count="25">25</b><span>天</span></div>
+              <div class="stat"><b data-count="29">29</b><span>天</span></div>
               <div class="stat"><b data-count="302">302</b><span>次提交</span></div>
               <div class="stat"><b data-count="46">46</b><span>个 MCP 工具</span></div>
               <div class="stat"><b data-count="3924">3924</b><span>行开发日志</span></div>
@@ -858,7 +888,7 @@
             <div class="hx-days">
               <div class="hx-days-head">
                 <b>迭代节奏</b>
-                <span>25 天 · 5 个仓库</span>
+                <span>29 天 · 6 个仓库</span>
               </div>
               <ol class="hx-daylist">
                 <li><i>01</i><b>10-30</b><span>从零到能用</span><em>8 轮</em></li>
@@ -875,6 +905,8 @@
                 <li><i>12</i><b>11-19</b><span>代理 + 门禁</span><em>安全</em></li>
                 <li><i>13</i><b>11-21</b><span>拾取分级</span><em>noPick</em></li>
                 <li><i>14</i><b>11-23</b><span>清理 + 官网补全</span><em>维护</em></li>
+                <li><i>15</i><b>11-24</b><span>居控中枢立项</span><em>第六项</em></li>
+                <li><i>16</i><b>11-27</b><span>仿真 + 公开发布</span><em>续篇</em></li>
               </ol>
             </div>
           </div>
@@ -883,8 +915,8 @@
         <div class="tech-strip rv" style="--d:.3s">
           <span>记录来源</span>
           <span class="dotline"></span>
-          <span>25 天开发日志</span><span>git 提交</span><span>五个仓库实测</span>
-          <span>代码量 / 工具数 / 压缩收益</span>
+          <span>29 天开发日志</span><span>git 提交</span><span>六个仓库实测</span>
+          <span>代码量 / 工具数 / 压缩收益</span><span>11-24 → 11-27 居控中枢续篇</span>
         </div>
       </header>
 
@@ -895,8 +927,8 @@
             <div class="kicker">概览</div>
             <h2>一个人出方向，<em>一整套生态落地</em></h2>
             <p class="sec-sub">
-              25 天、302 次提交、3924 行开发日志。最终沉淀成五个仓库：可视化端负责「住」，
-              开发台负责「造」，技能包负责「教 AI 怎么造」，手机 App 负责「随身带」，展示站负责「讲清楚」。
+              29 天、302 次提交（11-23 口径）、3924+ 行开发日志。生态沉淀为六个仓库：可视化端负责「住」，
+              开发台负责「造」，技能包负责「教 AI 怎么造」，手机 App 负责「随身带」，居控中枢负责「自动化执行」，展示站负责「讲清楚」。
             </p>
           </div>
 
@@ -945,29 +977,6 @@
                 <span>client <b>7160</b> 行 / <b>14</b> 个组件</span>
               </div>
             </article>
-
-            <article class="hx-proj rv" style="--d:.12s">
-              <div class="hx-proj-top">
-                <span class="hx-proj-ic">📜</span>
-                <div>
-                  <div class="hx-proj-name">ha3d-skill</div>
-                  <div class="hx-proj-role">AI 技能包 · 把流程固化下来</div>
-                </div>
-                <span class="hx-proj-port">独立仓库</span>
-              </div>
-              <p>把「怎么开发插件」写成 WorkBuddy 能照着执行的流程：环境检查 → 锁定 → 拉配置/代码 → 配置项同步 → 生成代码 → 验证 → 解锁。</p>
-              <div class="hx-chips">
-                <span class="hx-chip">Markdown 流程</span>
-                <span class="hx-chip">60 行零依赖脚本</span>
-                <span class="hx-chip">复用 studio 的 MCP SDK</span>
-              </div>
-              <div class="hx-proj-meta">
-                <span>SKILL.md <b>32.6KB</b></span>
-                <span>references <b>888</b> 行</span>
-                <span>安装说明 + 排查表</span>
-              </div>
-            </article>
-
             <article class="hx-proj rv" style="--d:.18s">
               <div class="hx-proj-top">
                 <span class="hx-proj-ic">📱</span>
@@ -988,6 +997,29 @@
                 <span>Kotlin <b>2029</b> 行 / <b>8</b> 个文件</span>
                 <span>WebView 单例</span>
                 <span>TV 遥控</span>
+              </div>
+            </article>
+
+            <article class="hx-proj rv" style="--d:.24s">
+              <div class="hx-proj-top">
+                <span class="hx-proj-ic">⚙️</span>
+                <div>
+                  <div class="hx-proj-name">ha3d-automation</div>
+                  <div class="hx-proj-role">居控中枢 · 脚本执行与自动化引擎</div>
+                </div>
+                <span class="hx-proj-port">:8100</span>
+              </div>
+              <p>把 HA 原生 script / scene 与自建脚本统一到一个执行引擎：影子版本先验证、正式版本才真写；MCP 管脚本，Vue Flow 只读看流程，Home 的快捷操作直接触发。</p>
+              <div class="hx-chips">
+                <span class="hx-chip">影子硬隔离</span>
+                <span class="hx-chip">fork / inprocess / worker</span>
+                <span class="hx-chip">36 个 MCP 工具</span>
+                <span class="hx-chip">257 测试</span>
+              </div>
+              <div class="hx-proj-meta">
+                <span>脚本 <b>11</b> 个</span>
+                <span>4 类宿主 / 3 执行模式</span>
+                <span>11-24 → 11-27 续篇</span>
               </div>
             </article>
           </div>
@@ -1616,6 +1648,112 @@
         </div>
       </section>
 
+      <!-- ================= 居控中枢续篇 ================= -->
+      <section id="automation">
+        <div class="sec">
+          <div class="sec-head rv">
+            <div class="kicker">续篇 · Day 26–29</div>
+            <h2>11-24 → 11-27，<em>第六个项目落地</em></h2>
+            <p class="sec-sub">居控中枢（ha3d-automation）从立项契约到公开镜像只用了四天：执行与展示分离、影子硬隔离、仿真验逻辑，再把 HA 原生脚本 / 场景 / 自动化收敛为可版本管理的 JavaScript。</p>
+          </div>
+
+          <div class="hx-nums">
+            <div class="hx-num rv"><b data-count="257">257</b><span>个测试用例全绿</span><em>21 → 90 → 162 → 257</em></div>
+            <div class="hx-num rv" style="--d:.05s"><b data-count="36">36</b><span>个 MCP 工具</span><em>15 只读 + 19 受控写 + 2 面板</em></div>
+            <div class="hx-num rv" style="--d:.1s"><b data-count="4">4</b><span>类执行宿主</span><em>fork / inprocess / worker / 热池</em></div>
+            <div class="hx-num rv" style="--d:.15s"><b data-count="11">11</b><span>个脚本资产</span><em>正式 + 影子共存</em></div>
+          </div>
+
+          <ol class="hx-tl rv" style="margin-top:34px">
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-24</b><span>立项</span></div>
+              <div class="hx-tl-card">
+                <h3>三条契约 + 骨架五步</h3>
+                <div class="hx-tags"><span class="hx-tag">执行 / 展示分离</span><span class="hx-tag dim">MCP 对齐 studio</span><span class="hx-tag dim">影子硬隔离</span></div>
+                <ul class="hx-list">
+                  <li>用户拍板三条地基：<b>flow.json 只读投影</b>、MCP 事件广播照搬 studio 顶部横条、HA 令牌只留服务端；<code>CONTRACT.md</code> 当日落定，骨架五步（路由 / MCP / 沙箱执行器 / Vue 预览 / 21 测试）全通，实测连上 673 个真实实体。</li>
+                  <li>热水器业务当天从只读分析走到影子脚本：核对 HA 4 条原生自动化、拍板动态开启时间由人在 HA 编辑、到点遇规避转 <code>pendingStart</code> 补开；版本模型 v2、8 位短码 id、上下文分层与 fork / inprocess / worker 三执行模式同日定型，全程零真实写入。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-25</b><span>强化</span></div>
+              <div class="hx-tl-card">
+                <h3>居控中枢 + HA 原生接管</h3>
+                <div class="hx-tags"><span class="hx-tag">居控中枢</span><span class="hx-tag dim">四批接管</span><span class="hx-tag dim">一次性动作</span></div>
+                <ul class="hx-list">
+                  <li>标题改「居控中枢」、图标升级为首次提交必填；热水器合并脚本 <code>audr76je</code> 拍板 2 小时窗口写死、达标一次当日即止、窗口结束未达标放弃补烧；删除守卫与全局开发模式落地，本地只能用 <code>start:dev</code> 避免双实例抢设备。</li>
+                  <li>HA 原生 automation / script / scene 完全接管方案 A 分四批完成：<code>meta.kind</code>、按次触发、<code>ctx.call</code> 与 <code>ctx.global.watch</code>、Home 服务端代理与快捷操作；Skill 扩 <code>announce</code> 播报节点与 MCP 触发器。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-26</b><span>仿真</span></div>
+              <div class="hx-tl-card">
+                <h3>虚拟世界验逻辑，真机抓 bug</h3>
+                <div class="hx-tags"><span class="hx-tag">follow / simulate</span><span class="hx-tag dim">ctx.hold</span><span class="hx-tag dim">热池</span></div>
+                <ul class="hx-list">
+                  <li>审计 P0–P3 闭环；仿真设计收敛为影子下 <code>follow</code> / <code>simulate</code> 二选一，P0/P1/P2 全落地：虚拟时钟只建一个、断言 DSL 不用 eval、崩溃快照在 done 前同步落盘，工具数到 36。</li>
+                  <li>三个真实脚本仿真抓到 3 个真 bug（导出用例丢 advance、Date 桥接丢 this、sim host 不支持 toggle）；<code>ctx.hold</code> 改双边迟滞确认器、<code>ctx.ha</code> 旧名全删、<code>ctx.invalid</code> 修掉 unavailable 把 fallback 吞成 0；一次性脚本热 worker 池把触发到 done 压到 8ms。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="hx-tl-item rv">
+              <div class="hx-tl-mark"><b>11-27</b><span>收官</span></div>
+              <div class="hx-tl-card">
+                <h3>257 测试 + 公开镜像 + 官网上线</h3>
+                <div class="hx-tags"><span class="hx-tag">257 测试</span><span class="hx-tag dim">CNB 公开镜像</span><span class="hx-tag dim">本站补章</span></div>
+                <ul class="hx-list">
+                  <li>仿真代码 5 个 bug + 表驱动重构 + 断言统一全修，测试 <b>257/257</b>、10 实例 follow 恢复；日志游标改 <code>(ts, ord)</code> 支持上翻，<code>ctx.watch.task</code> 更名 <code>ctx.task.watch</code>，Skill 图标改 MDI、隐藏目录分工定稿。</li>
+                  <li>Docker Hub 受阻改走 CNB 公开镜像，三个项目 amd64 + arm64 匿名可拉；本站新增 automation 介绍页、四页顶部导航加镜像仓库入口、镜像仓库 README 补三份完整 compose，并补上这一节。</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <div class="hx-board" style="margin-top:34px">
+            <div class="hx-board-card rv">
+              <h3>长期有效的口径</h3>
+              <div class="hx-board-sub">来自用户拍板，不是一次性修复</div>
+              <ul class="hx-list">
+                <li>执行真相是脚本正文与执行器，<code>flow.json</code> 只读投影；前端不改脚本、不拖拽编辑。</li>
+                <li>影子写 HA 在主进程硬拦截、只记日志，读放行；正式版本不可变，发布只由用户显式执行。</li>
+                <li>本地只能 <code>start:dev</code> 或 <code>HA3D_DEV_MODE=true</code>，正式实例不设 dev。</li>
+                <li>脚本改动只走线上 MCP，服务端代码不由助手改；缓存增量同步，不每次全量拉取。</li>
+                <li>存储按消费者分内存 / <code>ctx.local</code> / <code>ctx.global</code> / HA 实体，私有状态不镜像 helper。</li>
+                <li>框架只收重复样板，判据阈值留脚本；直调 <code>callService</code> 不经 <code>ctx.write</code> 就没有影子日志。</li>
+              </ul>
+            </div>
+            <div class="hx-board-card rv" style="--d:.06s">
+              <h3>真 bug 与教训</h3>
+              <div class="hx-board-sub">按导致的架构变化排序</div>
+              <ul class="hx-list">
+                <li>跨版本 publish 不停旧正式实例、实例表按 sid 裸键成孤儿进程 → 版本模型 v2。</li>
+                <li><code>sandbox.Date</code> 裸调用丢 this → 脚本碰 Date 即崩，此前所有脚本都不用 Date 所以没暴露。</li>
+                <li><code>sim_run_steps</code> 的 advance 绕过 tape → 导出用例重放写意图全空。</li>
+                <li><code>ctx.hold</code> 的 stable 是锁存电平 → 低侧 30s 反复写 false 失效，改双边迟滞确认器。</li>
+                <li><code>ctx.ha.num</code> 遇 <code>unavailable</code> 把 fallback 吞成 0 → 新增 <code>ctx.invalid</code> 统一判定。</li>
+                <li>用真实脚本测删除守卫，停止态下被真删 → 守卫类测试只用一次性脚本。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hx-end rv" style="margin-top:26px">
+            <div>
+              <h3>想看完整细节？</h3>
+              <p>合并历程按四天逐日记录了每次推翻与拍板，含数字演进表和 13 条实战 bug 清单。</p>
+            </div>
+            <div class="cta-row" style="margin:0">
+              <a class="btn primary" href="automation.html">看居控中枢介绍 <span class="ar">→</span></a>
+              <a class="btn" href="https://gitee.com/sunhuip/ha3d-automation.git" target="_blank" rel="noopener">源码仓库</a>
+              <a class="btn" href="https://cnb.cool/sunhuipeng/ha3d-images" target="_blank" rel="noopener">公开镜像</a>
+            </div>
+          </div>
+
+          <p class="rv" style="margin-top:18px;font-size:12.5px;color:var(--muted,#6d8095)">来源说明：本节由 <code>DEV-HISTORY-MERGED-2026-11-27.md</code> 合并去重而成（另一台电脑的引擎主线 + 本机工作记忆 / 每日日志）。首屏「302 次提交 / 3924 行日志」为 11-23 口径，11-24～27 的新增日志未重新计数；影子 / 未发布状态按当时口径记录，不等于已上线。</p>
+        </div>
+      </section>
+
     </main>
 
     <!-- ================= 页脚 ================= -->
@@ -1625,11 +1763,11 @@
           <div class="foot-brand">
             <span class="roof">📜</span>
             <b style="font-size:16px">开发历程</b>
-            <span class="muted" style="font-size:12px">· HA 3D Home 生态的 25 天</span>
+            <span class="muted" style="font-size:12px">· HA 3D Home 生态的 29 天</span>
           </div>
           <div class="foot-note">
-            内容来自 25 天开发日志（3924 行）与五个仓库的实测数据：
-            <a href="index.html">HA 3D Home</a> · <a href="studio.html">插件工作台</a> · ha3d-skill · ha3d-app · 本站。
+            内容来自 29 天开发日志（3924+ 行）与六个仓库的实测数据：
+            <a href="index.html">HA 3D Home</a> · <a href="studio.html">插件工作台</a> · ha3d-skill · ha3d-app · <a href="automation.html">ha3d-automation</a> · 本站。
           </div>
           <div class="foot-meta">纯静态页面 · 无构建 · 与 HA 3D Home 官网同款风格</div>
         </div>
@@ -1640,6 +1778,7 @@
           <a href="#phases">架构演进</a>
           <a href="#numbers">数据看板</a>
           <a href="#after">续篇 17 天</a>
+          <a href="#automation">居控中枢 4 天</a>
           <a href="index.html">HA 3D Home</a>
           <a href="studio.html">插件工作台</a>
           <a href="automation.html">居控中枢</a>
