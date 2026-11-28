@@ -209,7 +209,20 @@ body::before {
 .nav-links a {
   padding: 7px 12px;
   border-radius: 9px;
+  white-space: nowrap;
   transition: color .2s, background .2s;
+}
+
+/* 中等宽度：导航收窄字号与内边距，避免链接竖排换行 */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .nav-links {
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  .nav-links a {
+    padding: 7px 8px;
+  }
 }
 
 .nav-links a:hover {
